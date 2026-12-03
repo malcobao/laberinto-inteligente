@@ -1,0 +1,14 @@
+# Clases compiladas (se generan con compilar.bat)
+bin/
+*.class
+
+# Ranking local de cada computadora
+datos/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+*.iml
