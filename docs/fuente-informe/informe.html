@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe final — Laberinto Inteligente</title>
+<style>
+@page {
+  size: A4;
+  margin: 2.3cm 2.2cm 2.1cm 2.5cm;
+  @top-left { content: "Laberinto Inteligente · Informe final"; font: 8pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+  @top-right { content: "[SIS-211] Estructuras de Datos"; font: 8pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+  @bottom-right { content: counter(page); font: 9pt "Segoe UI", Arial, sans-serif; color: #334155; }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-right { content: none; }
+}
+@page horizontal {
+  size: A4 landscape;
+  margin: 1.6cm 2cm 1.5cm 2cm;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Cambria, Georgia, "Times New Roman", serif; font-size: 11pt; line-height: 1.48; color: #1e293b; text-align: justify; }
+h1, h2, h3, h4, .sans { font-family: "Segoe UI", Arial, sans-serif; }
+h2 { break-after: avoid; font-size: 17pt; color: #0f2a5c; margin: 0 0 12pt; padding-bottom: 5pt; border-bottom: 2.2pt solid #2563eb; text-align: left; line-height: 1.25; }
+h2 .num { color: #2563eb; margin-right: 6pt; }
+h3 { font-size: 12.5pt; color: #0f2a5c; margin: 16pt 0 5pt; break-after: avoid; text-align: left; }
+h4 { font-size: 10.8pt; color: #1e3a8a; margin: 11pt 0 3pt; break-after: avoid; text-align: left; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+section.capitulo { break-before: page; }
+section.capitulo.continuo { break-before: auto; margin-top: 26pt; }
+.referencias, .referencias p { text-align: left; }
+ul, ol { margin: 0 0 8pt; padding-left: 17pt; }
+li { margin-bottom: 2.5pt; }
+a { color: inherit; text-decoration: none; }
+b, strong { color: #0f172a; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0 10pt; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; line-height: 1.33; text-align: left; }
+th { background: #e0e7ff; color: #0f2a5c; font-weight: 600; }
+th, td { border: 0.6pt solid #cbd5e1; padding: 3pt 5pt; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f8fafc; }
+tr { break-inside: avoid; }
+td.n { text-align: right; white-space: nowrap; }
+th.n { text-align: right; }
+td.c, th.c { text-align: center; }
+.tabla-titulo { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.8pt; font-weight: 600; color: #334155; margin: 10pt 0 2pt; break-after: avoid; text-align: left; }
+.tabla-titulo b { color: #1d4ed8; }
+figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; border: 0.6pt solid #cbd5e1; }
+figure img.sin-borde { border: none; }
+figcaption { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; color: #475569; margin-top: 4pt; text-align: center; line-height: 1.35; }
+figcaption b { color: #1d4ed8; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f1f5f9; padding: 0 2pt; border-radius: 2pt; color: #0f172a; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.3pt; line-height: 1.36; background: #f8fafc; border: 0.6pt solid #e2e8f0; border-left: 3pt solid #2563eb; padding: 5pt 8pt; margin: 4pt 0 10pt; white-space: pre-wrap; text-align: left; break-inside: avoid; color: #0f172a; }
+pre.pseudo { border-left-color: #16a34a; background: #f6fdf8; }
+pre .cm { color: #64748b; }
+pre .kw { color: #1d4ed8; font-weight: bold; }
+.nota { border: 0.6pt solid #bfdbfe; background: #eff6ff; padding: 6pt 9pt; border-radius: 3pt; font-size: 10pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.critica { border: 0.6pt solid #fed7aa; border-left: 3pt solid #ea580c; background: #fff7ed; padding: 6pt 9pt; border-radius: 3pt; font-size: 10pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.nota b:first-child, .critica b:first-child { font-family: "Segoe UI", Arial, sans-serif; }
+.dos-col { display: flex; gap: 12pt; }
+.dos-col > * { flex: 1; }
+.lamina { page: horizontal; break-before: page; }
+.lamina figure { margin: 0; }
+.lamina img { max-height: 16.2cm; max-width: 100%; border: none; }
+.lamina h3 { margin-top: 0; }
+.pequeno { font-size: 9.5pt; }
+.ficha { break-inside: avoid; }
+.ficha table td:first-child { width: 22%; font-weight: 600; color: #0f2a5c; background: #f1f5f9; }
+
+/* Portada */
+.portada { height: 25.2cm; display: flex; flex-direction: column; align-items: center; text-align: center; font-family: "Segoe UI", Arial, sans-serif; }
+.portada .institucion p { margin: 0 0 2pt; color: #0f2a5c; }
+.portada .universidad { font-size: 15pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt; }
+.portada .universidad:empty { display: none; }
+.portada .carrera { font-size: 13pt; font-weight: 600; }
+.portada .asignatura { font-size: 11.5pt; color: #334155 !important; }
+.portada .barra { width: 60%; height: 3pt; background: #2563eb; margin: 16pt 0 26pt; border-radius: 2pt; }
+.portada .tipo { font-size: 11pt; letter-spacing: 3pt; text-transform: uppercase; color: #2563eb; margin: 0 0 4pt; font-weight: 600; }
+.portada h1 { font-size: 34pt; color: #0f2a5c; margin: 0 0 10pt; line-height: 1.1; }
+.portada .subtitulo { font-size: 12pt; color: #334155; max-width: 14.5cm; line-height: 1.45; margin: 0 0 20pt; text-align: center; }
+.portada .imagen { width: 13.2cm; border: 0.8pt solid #cbd5e1; border-radius: 4pt; margin-bottom: 24pt; }
+.portada table.datos { width: 12.5cm; font-size: 11pt; margin: 0 auto; }
+.portada table.datos th, .portada table.datos td { border: none; border-bottom: 0.6pt solid #e2e8f0; padding: 5pt 8pt; background: none !important; }
+.portada table.datos th { text-align: right; color: #64748b; font-weight: 400; width: 34%; }
+.portada table.datos td { text-align: left; color: #0f172a; font-weight: 600; }
+.portada .lugar { margin-top: auto; font-size: 10.5pt; color: #475569; }
+
+/* Índice */
+.toc { list-style: none; padding: 0; margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.5; }
+.toc li { margin: 0; }
+.toc a { display: flex; align-items: baseline; }
+.toc .t { white-space: nowrap; }
+.toc .puntos { flex: 1; border-bottom: 0.8pt dotted #94a3b8; margin: 0 4pt; transform: translateY(-3pt); }
+.toc .pag { min-width: 16pt; text-align: right; }
+.toc li.n1 { font-weight: 600; color: #0f2a5c; margin-top: 3.5pt; }
+.toc li.n2 { padding-left: 16pt; color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. PORTADA -->
+<section class="portada" id="portada">
+  <div class="institucion">
+    <p class="universidad" id="universidad">Universidad Católica Boliviana</p>
+    <p class="carrera">Carrera de Ingeniería de Sistemas</p>
+    <p class="asignatura">[SIS-211] Estructuras de Datos · Paralelo 2</p>
+  </div>
+  <div class="barra"></div>
+  <p class="tipo">Proyecto final</p>
+  <h1>Laberinto Inteligente</h1>
+  <p class="subtitulo">Juego en Java que genera laberintos con recursividad, los resuelve con DFS (pila) y BFS (cola) y clasifica a los jugadores con MergeSort, un árbol binario de búsqueda y una tabla hash</p>
+  <img class="imagen" src="../capturas/09-dificil-bfs.png" alt="Captura del juego">
+  <table class="datos">
+    <tr><th>Estudiante</th><td>Cristian Marcelo Alcoba Ortega</td></tr>
+    <tr><th>Docente</th><td>Valenzuela Pamela Shirley</td></tr>
+    <tr><th>Asignatura</th><td>[SIS-211] Estructuras de Datos</td></tr>
+    <tr><th>Fecha</th><td>9 de diciembre de 2026</td></tr>
+  </table>
+  <p class="lugar">Semestre 2-2026</p>
+</section>
+
+<!-- ============================================================ ÍNDICE -->
+<section class="capitulo" id="indice">
+  <h2>Índice</h2>
+  <ol class="toc">
+    <li class="n1"><a href="#portada"><span class="t">1. Portada</span><span class="puntos"></span><span class="pag" data-ref="portada">1</span></a></li>
+    <li class="n1"><a href="#s2"><span class="t">2. Resumen</span><span class="puntos"></span><span class="pag" data-ref="s2">3</span></a></li>
+    <li class="n1"><a href="#s3"><span class="t">3. Introducción</span><span class="puntos"></span><span class="pag" data-ref="s3">4</span></a></li>
+    <li class="n1"><a href="#s4"><span class="t">4. Objetivos</span><span class="puntos"></span><span class="pag" data-ref="s4">5</span></a></li>
+    <li class="n1"><a href="#s5"><span class="t">5. Marco teórico</span><span class="puntos"></span><span class="pag" data-ref="s5">5</span></a></li>
+    <li class="n1"><a href="#s6"><span class="t">6. Descripción general del sistema</span><span class="puntos"></span><span class="pag" data-ref="s6">8</span></a></li>
+    <li class="n1"><a href="#s7"><span class="t">7. Arquitectura y diseño del sistema</span><span class="puntos"></span><span class="pag" data-ref="s7">10</span></a></li>
+    <li class="n2"><a href="#s7-1"><span class="t">7.1 Patrón Modelo-Vista-Controlador (MVC)</span><span class="puntos"></span><span class="pag" data-ref="s7-1">10</span></a></li>
+    <li class="n2"><a href="#s7-2"><span class="t">7.2 Patrón Strategy y buenas prácticas</span><span class="puntos"></span><span class="pag" data-ref="s7-2">10</span></a></li>
+    <li class="n2"><a href="#s7-3"><span class="t">7.3 Organización de paquetes en Java</span><span class="puntos"></span><span class="pag" data-ref="s7-3">11</span></a></li>
+    <li class="n2"><a href="#s7-4"><span class="t">7.4 Diagrama de arquitectura general</span><span class="puntos"></span><span class="pag" data-ref="s7-4">12</span></a></li>
+    <li class="n2"><a href="#s7-5"><span class="t">7.5 Diagramas de clases (UML)</span><span class="puntos"></span><span class="pag" data-ref="s7-5">12</span></a></li>
+    <li class="n2"><a href="#s7-6"><span class="t">7.6 Diagrama de flujo y diagrama de secuencia</span><span class="puntos"></span><span class="pag" data-ref="s7-6">12</span></a></li>
+    <li class="n1"><a href="#s8"><span class="t">8. Estructuras de datos implementadas</span><span class="puntos"></span><span class="pag" data-ref="s8">21</span></a></li>
+    <li class="n2"><a href="#s8-1"><span class="t">8.1 Matriz bidimensional</span><span class="puntos"></span><span class="pag" data-ref="s8-1">21</span></a></li>
+    <li class="n2"><a href="#s8-2"><span class="t">8.2 Pila (LIFO)</span><span class="puntos"></span><span class="pag" data-ref="s8-2">22</span></a></li>
+    <li class="n2"><a href="#s8-3"><span class="t">8.3 Cola (FIFO)</span><span class="puntos"></span><span class="pag" data-ref="s8-3">22</span></a></li>
+    <li class="n2"><a href="#s8-4"><span class="t">8.4 Lista doblemente enlazada</span><span class="puntos"></span><span class="pag" data-ref="s8-4">23</span></a></li>
+    <li class="n2"><a href="#s8-5"><span class="t">8.5 Árbol binario de búsqueda (BST)</span><span class="puntos"></span><span class="pag" data-ref="s8-5">24</span></a></li>
+    <li class="n2"><a href="#s8-6"><span class="t">8.6 Tabla hash (HashMap)</span><span class="puntos"></span><span class="pag" data-ref="s8-6">24</span></a></li>
+    <li class="n2"><a href="#s8-7"><span class="t">8.7 Grafo implícito</span><span class="puntos"></span><span class="pag" data-ref="s8-7">25</span></a></li>
+    <li class="n1"><a href="#s9"><span class="t">9. Algoritmos implementados</span><span class="puntos"></span><span class="pag" data-ref="s9">25</span></a></li>
+    <li class="n2"><a href="#s9-1"><span class="t">9.1 Algoritmos de ordenamiento: MergeSort</span><span class="puntos"></span><span class="pag" data-ref="s9-1">25</span></a></li>
+    <li class="n2"><a href="#s9-2"><span class="t">9.2 Algoritmos recursivos</span><span class="puntos"></span><span class="pag" data-ref="s9-2">27</span></a></li>
+    <li class="n2"><a href="#s9-3"><span class="t">9.3 Búsqueda en el laberinto: DFS y BFS</span><span class="puntos"></span><span class="pag" data-ref="s9-3">29</span></a></li>
+    <li class="n2"><a href="#s9-4"><span class="t">9.4 Otros algoritmos del juego</span><span class="puntos"></span><span class="pag" data-ref="s9-4">31</span></a></li>
+    <li class="n1"><a href="#s10"><span class="t">10. Análisis de complejidad algorítmica</span><span class="puntos"></span><span class="pag" data-ref="s10">31</span></a></li>
+    <li class="n1"><a href="#s11"><span class="t">11. Interfaz de usuario</span><span class="puntos"></span><span class="pag" data-ref="s11">34</span></a></li>
+    <li class="n1"><a href="#s12"><span class="t">12. Tecnologías y herramientas</span><span class="puntos"></span><span class="pag" data-ref="s12">39</span></a></li>
+    <li class="n1"><a href="#s13"><span class="t">13. Resultados y discusión</span><span class="puntos"></span><span class="pag" data-ref="s13">40</span></a></li>
+    <li class="n2"><a href="#s13-1"><span class="t">13.1 Funcionamiento final del sistema</span><span class="puntos"></span><span class="pag" data-ref="s13-1">40</span></a></li>
+    <li class="n2"><a href="#s13-2"><span class="t">13.2 Pruebas automáticas y manejo de errores</span><span class="puntos"></span><span class="pag" data-ref="s13-2">41</span></a></li>
+    <li class="n2"><a href="#s13-3"><span class="t">13.3 Experimento 1: DFS frente a BFS</span><span class="puntos"></span><span class="pag" data-ref="s13-3">42</span></a></li>
+    <li class="n2"><a href="#s13-4"><span class="t">13.4 Experimento 2: MergeSort frente a Burbuja</span><span class="puntos"></span><span class="pag" data-ref="s13-4">44</span></a></li>
+    <li class="n2"><a href="#s13-5"><span class="t">13.5 Experimentos 3 y 4: altura del BST y búsqueda con HashMap</span><span class="puntos"></span><span class="pag" data-ref="s13-5">44</span></a></li>
+    <li class="n2"><a href="#s13-6"><span class="t">13.6 Comparación con lo esperado</span><span class="puntos"></span><span class="pag" data-ref="s13-6">45</span></a></li>
+    <li class="n2"><a href="#s13-7"><span class="t">13.7 Limitaciones encontradas</span><span class="puntos"></span><span class="pag" data-ref="s13-7">45</span></a></li>
+    <li class="n1"><a href="#s14"><span class="t">14. Conclusiones</span><span class="puntos"></span><span class="pag" data-ref="s14">45</span></a></li>
+    <li class="n1"><a href="#s15"><span class="t">15. Trabajo futuro</span><span class="puntos"></span><span class="pag" data-ref="s15">46</span></a></li>
+    <li class="n1"><a href="#s16"><span class="t">16. Referencias bibliográficas</span><span class="puntos"></span><span class="pag" data-ref="s16">48</span></a></li>
+    <li class="n1"><a href="#anexos"><span class="t">Anexos: repositorio, ejecución y formato del archivo</span><span class="puntos"></span><span class="pag" data-ref="anexos">49</span></a></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 2. RESUMEN -->
+<section class="capitulo" id="s2">
+  <h2><span class="num">2.</span>Resumen</h2>
+  <div id="texto-resumen">
+  <p>Un laberinto es un problema clásico para estudiar estructuras de datos, porque en el fondo es un grafo: cada casilla libre es un vértice y cada paso posible, una arista. Este proyecto desarrolla <b>Laberinto Inteligente</b>, un juego de escritorio en Java Swing en el que el jugador debe llegar de la entrada a la salida de un laberinto generado al azar con <i>backtracking</i> recursivo, en tres niveles de dificultad. Además de jugar, puede deshacer movimientos con una pila, pedir pistas y observar paso a paso cómo resuelven el laberinto la búsqueda en profundidad (DFS) con pila, su versión recursiva y la búsqueda en amplitud (BFS) con cola.</p>
+  <p>Cada partida ganada entra a un ranking persistente que combina una lista doblemente enlazada (historial), un árbol binario de búsqueda (Top 5 y posición), una tabla hash (perfil de cada jugador) y MergeSort (orden por seis criterios). La pila, la cola, la lista doble y el árbol se implementaron desde cero con nodos genéricos. El sistema sigue el patrón Modelo-Vista-Controlador, se organiza en ocho paquetes y supera 131 pruebas automáticas.</p>
+  <p>Los experimentos con 600 laberintos confirman que BFS siempre halla el camino más corto, mientras que DFS visita menos casillas pero, cuando no acierta, devuelve caminos entre 48&nbsp;% y 83&nbsp;% más largos. Con 20 000 puntajes, MergeSort fue unas 360 veces más rápido que el método de burbuja, y la tabla hash encontró jugadores cientos de veces más rápido que una lista.</p>
+  </div>
+  <p class="sans pequeno" style="text-align:left"><b>Palabras clave:</b> estructuras de datos, laberinto, pila, cola, lista doblemente enlazada, árbol binario de búsqueda, tabla hash, DFS, BFS, MergeSort, recursividad, Java.</p>
+</section>
+
+<!-- ============================================================ 3. INTRODUCCIÓN -->
+<section class="capitulo" id="s3">
+  <h2><span class="num">3.</span>Introducción</h2>
+
+  <h3>3.1 Contexto del proyecto</h3>
+  <p>La asignatura [SIS-211] Estructuras de Datos pide como proyecto final un juego, una página web o un sistema de información en Java que tenga interfaz de usuario, use al menos tres estructuras de datos, implemente al menos un algoritmo de ordenamiento y uno recursivo, y se entregue en un repositorio de GitHub o GitLab. Entre las propuestas del lineamiento se eligió el <b>Laberinto inteligente (<i>Maze Solver</i>)</b>, marcado como «muy recomendado» y de dificultad media: el jugador debe encontrar la salida de un laberinto y puede pedir que el sistema encuentre el camino automáticamente.</p>
+  <p>Un laberinto obliga a pensar en cómo se representan los datos. El tablero es una matriz, pero tanto las decisiones del jugador como las de los algoritmos son recorridos de un grafo. Resolverlo con una pila o con una cola no es un detalle de implementación: cambia el camino que se encuentra, la cantidad de casillas que se exploran y la memoria que se usa. Por eso el juego no solo resuelve el laberinto, sino que <b>muestra</b> cómo lo resuelve cada algoritmo y lo compara con números.</p>
+
+  <h3>3.2 Importancia de las estructuras de datos en el problema</h3>
+  <p>Cada parte del juego necesita una operación distinta, y cada estructura se eligió porque hace barata esa operación:</p>
+  <ul>
+    <li><b>Matriz:</b> saber si una casilla es pared o camino en O(1), en cada movimiento y en cada paso de los algoritmos.</li>
+    <li><b>Pila:</b> volver atrás. La usa DFS para retroceder de un callejón sin salida y el jugador para deshacer sus movimientos.</li>
+    <li><b>Cola:</b> explorar por capas de distancia. Así BFS garantiza el camino más corto, que se usa para las pistas y para calcular el puntaje.</li>
+    <li><b>Lista doblemente enlazada:</b> registrar los movimientos y los caminos, y recorrerlos hacia adelante y hacia atrás en la repetición.</li>
+    <li><b>Árbol binario de búsqueda:</b> mantener el ranking ordenado mientras se inserta, para obtener el Top 5 sin ordenar todo.</li>
+    <li><b>Tabla hash:</b> encontrar el perfil de un jugador por su nombre en O(1) en promedio.</li>
+  </ul>
+  <p>Con estructuras mal elegidas el juego seguiría funcionando con pocos datos, pero no escalaría. Por ejemplo, buscar 5 000 jugadores recorriendo una lista con 20 000 registros fue 276 veces más lento que hacerlo con la tabla hash (sección 13.5).</p>
+
+  <h3>3.3 Justificación del proyecto</h3>
+  <ul>
+    <li><b>Integra el temario.</b> Usa lo visto en clase (Big O, arreglos y matrices, clases y objetos, tablas hash con <code>HashMap</code>, listas enlazadas) y aplica los temas que siguen (pilas, colas, árboles y grafos) a un problema real.</li>
+    <li><b>Hace visible lo abstracto.</b> El jugador ve en pantalla cómo DFS se mete hasta el fondo de un pasillo mientras BFS avanza en ondas, y puede comparar el resultado de ambos sobre el mismo laberinto.</li>
+    <li><b>Permite medir.</b> La teoría (por ejemplo, que MergeSort es O(n log n) y Burbuja O(n²)) se contrasta con mediciones reales hechas por el propio proyecto.</li>
+    <li><b>Tiene un alcance adecuado.</b> No es un ejercicio trivial, pero tampoco requiere temas ajenos a la materia: no usa redes, bases de datos ni librerías externas.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 4. OBJETIVOS -->
+<section class="capitulo continuo" id="s4">
+  <h2><span class="num">4.</span>Objetivos</h2>
+  <h3>4.1 Objetivo general</h3>
+  <p>Desarrollar un juego de laberinto en Java con interfaz gráfica que aplique estructuras de datos lineales y no lineales implementadas por el estudiante, junto con algoritmos de ordenamiento, de búsqueda y recursivos, y analizar experimentalmente su eficiencia.</p>
+  <h3>4.2 Objetivos específicos</h3>
+  <ol>
+    <li>Representar el laberinto con una matriz bidimensional y generarlo al azar mediante <i>backtracking</i> recursivo, en tres niveles de dificultad.</li>
+    <li>Implementar desde cero, con nodos genéricos, las estructuras Pila, Cola, Lista doblemente enlazada y Árbol binario de búsqueda, y usar la tabla hash <code>HashMap</code> de Java.</li>
+    <li>Resolver el laberinto con DFS iterativo (pila), DFS recursivo y BFS (cola), y mostrar su exploración de forma animada.</li>
+    <li>Implementar el algoritmo MergeSort para ordenar el ranking por distintos criterios y compararlo con el método de burbuja.</li>
+    <li>Construir un ranking persistente en archivo que combine la lista doble, el árbol binario de búsqueda y la tabla hash.</li>
+    <li>Desarrollar una interfaz gráfica con Java Swing siguiendo el patrón Modelo-Vista-Controlador.</li>
+    <li>Validar el sistema con pruebas automáticas y manejar los errores de entrada, de archivo y de recursión sin que el juego se cierre.</li>
+    <li>Analizar la complejidad temporal y espacial de cada algoritmo y contrastarla con mediciones reales.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ 5. MARCO TEÓRICO -->
+<section class="capitulo continuo" id="s5">
+  <h2><span class="num">5.</span>Marco teórico</h2>
+
+  <h3>5.1 Estructuras de datos y tipos abstractos de datos</h3>
+  <p>Una <b>estructura de datos</b> es una forma de organizar datos en memoria para que ciertas operaciones sean eficientes. Un <b>tipo abstracto de datos (TAD)</b> define qué operaciones ofrece una estructura y qué hacen (por ejemplo, <i>apilar</i> y <i>desapilar</i>), sin decir cómo se implementan (Joyanes Aguilar y Zahonero Martínez, 2008). Las estructuras <b>lineales</b> (arreglos, listas, pilas y colas) organizan los datos en secuencia; las <b>no lineales</b> (árboles, grafos) permiten relaciones jerárquicas o en red. Las <b>estáticas</b> tienen un tamaño fijo desde su creación (arreglo, matriz) y las <b>dinámicas</b> crecen y se reducen durante la ejecución (listas enlazadas).</p>
+
+  <h3>5.2 Arreglos bidimensionales (matrices)</h3>
+  <p>Una matriz guarda datos del mismo tipo en filas y columnas. En Java, <code>int[][]</code> es un arreglo de arreglos y el acceso <code>m[f][c]</code> cuesta O(1), porque la posición se calcula directamente a partir de los índices. Es la representación natural de un tablero: una matriz de <i>F</i> × <i>C</i> ocupa O(F·C) de memoria.</p>
+
+  <h3>5.3 Listas enlazadas</h3>
+  <p>Una lista enlazada guarda cada dato en un <b>nodo</b> que además tiene una referencia al nodo siguiente. En la lista <b>doblemente enlazada</b> cada nodo tiene también una referencia al anterior, lo que permite recorrerla en ambos sentidos. Si se mantienen referencias al primer y al último nodo, insertar o eliminar en los extremos cuesta O(1), pero llegar a la posición <i>i</i> cuesta O(n) porque hay que recorrer los nodos uno por uno (Weiss, 2012).</p>
+
+  <h3>5.4 Pilas y colas</h3>
+  <p>Una <b>pila</b> es una lista en la que solo se inserta y se elimina por un extremo, la cima: el último en entrar es el primero en salir (<b>LIFO</b>). Sus operaciones (<i>apilar</i>, <i>desapilar</i>, <i>ver cima</i>) cuestan O(1). Se usa para deshacer acciones, para el <i>backtracking</i> y, de forma implícita, en la pila de llamadas de cualquier programa recursivo. Una <b>cola</b> inserta por el final y elimina por el frente: el primero en entrar es el primero en salir (<b>FIFO</b>). Con referencias al frente y al final, <i>encolar</i> y <i>desencolar</i> cuestan O(1). Se usa para atender en orden de llegada y para recorrer un grafo por niveles (Goodrich et al., 2014).</p>
+
+  <h3>5.5 Árboles binarios de búsqueda</h3>
+  <p>Un árbol binario de búsqueda (BST) es un árbol en el que cada nodo tiene a lo sumo dos hijos y cumple una regla de orden: los datos del subárbol izquierdo son menores o iguales que el nodo y los del derecho son mayores. Por esa regla, el recorrido <b>inorden</b> (izquierdo, raíz, derecho) entrega los datos ordenados. Buscar e insertar cuesta O(h), donde <i>h</i> es la altura: si los datos llegan en orden aleatorio, la altura esperada es O(log n) (Reed, 2003); si llegan ya ordenados, el árbol degenera en una lista y la altura es <i>n</i> (Cormen et al., 2022).</p>
+
+  <h3>5.6 Tablas hash</h3>
+  <p>Una tabla hash guarda pares clave-valor en un arreglo de cubetas. Una <b>función hash</b> convierte la clave en un número y este se reduce al rango del arreglo para elegir la cubeta. Cuando dos claves caen en la misma cubeta hay una <b>colisión</b>, que se resuelve, por ejemplo, con <b>encadenamiento</b>: cada cubeta guarda una lista de pares. Si el factor de carga (elementos / cubetas) se mantiene bajo, <i>insertar</i>, <i>buscar</i> y <i>eliminar</i> cuestan O(1) en promedio y O(n) en el peor caso. <code>HashMap</code> de Java usa encadenamiento, duplica su capacidad cuando el factor de carga supera 0.75 y, desde Java 8, convierte en árbol las cubetas con muchas colisiones (Oracle, 2021a).</p>
+
+  <h3>5.7 Grafos y recorridos: DFS y BFS</h3>
+  <p>Un grafo <i>G = (V, E)</i> está formado por vértices y aristas. Un laberinto en cuadrícula es un <b>grafo implícito</b>: los vértices son las casillas libres y hay una arista entre dos casillas libres vecinas, sin necesidad de guardar una lista de adyacencia. La <b>búsqueda en profundidad (DFS)</b> avanza todo lo posible por un camino y retrocede al llegar a un callejón sin salida; se implementa con una pila o con recursividad (Tarjan, 1972). La <b>búsqueda en amplitud (BFS)</b> visita primero todos los vértices a distancia 1, luego los de distancia 2, y así sucesivamente; se implementa con una cola y, en un grafo no ponderado, encuentra siempre el camino con menos aristas (Moore, 1959). Ambas cuestan O(V + E) en tiempo y O(V) en espacio.</p>
+
+  <h3>5.8 Algoritmos de ordenamiento</h3>
+  <p>Un algoritmo de ordenamiento reorganiza una secuencia según un criterio de comparación. Es <b>estable</b> si los elementos iguales conservan su orden original. La siguiente tabla compara los algoritmos más conocidos (Knuth, 1998; Sedgewick y Wayne, 2011):</p>
+  <p class="tabla-titulo"><b>Tabla 1.</b> Comparación de algoritmos de ordenamiento por comparación</p>
+  <table>
+    <thead><tr><th>Algoritmo</th><th>Mejor caso</th><th>Caso promedio</th><th>Peor caso</th><th>Espacio extra</th><th>Estable</th><th>Idea</th></tr></thead>
+    <tbody>
+      <tr><td>Burbuja</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Sí</td><td>Intercambia vecinos desordenados</td></tr>
+      <tr><td>Inserción</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Sí</td><td>Inserta cada elemento en la parte ya ordenada</td></tr>
+      <tr><td>QuickSort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>No</td><td>Divide alrededor de un pivote</td></tr>
+      <tr><td><b>MergeSort</b></td><td><b>O(n log n)</b></td><td><b>O(n log n)</b></td><td><b>O(n log n)</b></td><td>O(n)</td><td><b>Sí</b></td><td>Divide en mitades, ordena cada una y las mezcla</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.9 Recursividad</h3>
+  <p>Un método es <b>recursivo</b> cuando se llama a sí mismo para resolver una versión más pequeña del mismo problema. Necesita un <b>caso base</b>, que se resuelve sin recursión y detiene las llamadas, y un <b>caso recursivo</b>, que reduce el problema y se acerca al caso base. Cada llamada ocupa un marco en la <b>pila de llamadas</b> de la máquina virtual; si la recursión es demasiado profunda, Java lanza <code>StackOverflowError</code>. Dos técnicas recursivas aparecen en este proyecto: <b>divide y vencerás</b> (MergeSort) y <b><i>backtracking</i></b> (probar una opción y, si no sirve, deshacerla y probar otra), que usan el generador de laberintos y DFS.</p>
+
+  <h3>5.10 Complejidad algorítmica: notación Big O</h3>
+  <p>La notación Big O describe cómo crece el costo de un algoritmo cuando crece el tamaño de la entrada, considerando el peor caso salvo que se indique otra cosa. La <b>complejidad temporal</b> mide la cantidad de operaciones y la <b>espacial</b>, la memoria adicional. Se ignoran las constantes, se conserva el término dominante y, cuando hay dos entradas independientes, se expresa el costo con ambas, por ejemplo O(A·B). Los órdenes vistos en clase, de menor a mayor, son: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ).</p>
+</section>
+
+<!-- ============================================================ 6. DESCRIPCIÓN -->
+<section class="capitulo continuo" id="s6">
+  <h2><span class="num">6.</span>Descripción general del sistema</h2>
+
+  <h3>6.1 Tipo de proyecto</h3>
+  <p><b>Juego de escritorio para un jugador</b>, desarrollado en Java con interfaz gráfica Swing: <i>Laberinto Inteligente</i>, basado en la propuesta 1 del lineamiento (<i>Maze Solver</i>).</p>
+
+  <h3>6.2 Alcance del sistema</h3>
+  <div class="dos-col">
+    <div>
+      <h4>Incluye</h4>
+      <ul>
+        <li>Generación aleatoria de laberintos en tres niveles de dificultad.</li>
+        <li>Juego manual con teclado, cronómetro, contador de movimientos y puntaje.</li>
+        <li>Deshacer un paso, retroceder hasta la última bifurcación y hasta tres pistas.</li>
+        <li>Resolución automática animada con DFS (pila), DFS recursivo y BFS (cola), con control de velocidad.</li>
+        <li>Comparación de los tres algoritmos sobre el mismo laberinto, con tabla y gráfico.</li>
+        <li>Repetición de la partida hacia adelante y hacia atrás.</li>
+        <li>Ranking persistente en un archivo CSV, ordenable por seis criterios y con búsqueda de jugadores.</li>
+        <li>Panel que muestra el estado de las estructuras mientras se juega.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>No incluye</h4>
+      <ul>
+        <li>Partidas multijugador o en red.</li>
+        <li>Base de datos o ranking compartido entre computadoras.</li>
+        <li>Cuentas de usuario con contraseña.</li>
+        <li>Guardar una partida a medio jugar.</li>
+        <li>Editor de laberintos.</li>
+      </ul>
+      <p class="pequeno">Estas funciones quedan fuera porque requieren temas ajenos a la materia (redes, bases de datos, seguridad) y se proponen como trabajo futuro.</p>
+    </div>
+  </div>
+
+  <h3>6.3 Reglas del juego</h3>
+  <ol>
+    <li>El jugador escribe su nombre (1 a 15 caracteres: letras, números, espacios, «-», «_» o «.»), elige la dificultad y pulsa <b>Nuevo laberinto</b>.</li>
+    <li>Debe llevar la ficha desde la entrada <b>E</b> (esquina superior izquierda) hasta la salida <b>S</b> (esquina inferior derecha). No puede atravesar paredes ni salir del tablero.</li>
+    <li>El cronómetro empieza con el primer movimiento. Cada paso, incluso deshacer, cuenta como movimiento.</li>
+    <li>Puede pedir hasta <b>3 pistas</b>. Cada una muestra las próximas 5 casillas del camino más corto desde su posición y resta 100 puntos.</li>
+    <li>Si pide que un algoritmo (DFS o BFS) resuelva el laberinto antes de llegar a la salida, la partida queda <b>asistida</b> y no entra al ranking. El botón «Comparar» no la marca, porque ejecuta los algoritmos desde la entrada y solo muestra estadísticas, no el camino.</li>
+    <li>Al llegar a la salida se calcula el puntaje, se registra en el ranking y se informa la posición alcanzada.</li>
+  </ol>
+  <p>El puntaje premia jugar por el camino más corto (calculado con BFS), rápido y sin ayuda:</p>
+  <pre>puntos     = max(10, round(base × eficiencia) − 2 × segundos − 100 × pistas)
+eficiencia = min(1, caminoMásCorto / movimientos)
+base       = 1000 (Fácil) · 2000 (Medio) · 3000 (Difícil)</pre>
+  <p><b>Ejemplo</b> (figura 18): en el nivel Medio, Marcelo llegó en 80 movimientos, el camino más corto también medía 80 pasos, tardó 16 segundos y no usó pistas: round(2000 × 80/80) − 2 × 16 − 100 × 0 = 2000 − 32 = <b>1968 puntos</b>.</p>
+
+  <p class="tabla-titulo"><b>Tabla 2.</b> Niveles de dificultad</p>
+  <table>
+    <thead><tr><th>Nivel</th><th class="n">Celdas</th><th class="n">Matriz</th><th class="n">Casillas libres (V)</th><th class="n">Paredes extra abiertas</th><th class="n">Puntaje base</th></tr></thead>
+    <tbody>
+      <tr><td>Fácil</td><td class="n">8 × 12 = 96</td><td class="n">17 × 25</td><td class="n">197</td><td class="n">6&nbsp;% de las celdas (6)</td><td class="n">1000</td></tr>
+      <tr><td>Medio</td><td class="n">12 × 18 = 216</td><td class="n">25 × 37</td><td class="n">448</td><td class="n">8&nbsp;% (17)</td><td class="n">2000</td></tr>
+      <tr><td>Difícil</td><td class="n">17 × 26 = 442</td><td class="n">35 × 53</td><td class="n">927</td><td class="n">10&nbsp;% (44)</td><td class="n">3000</td></tr>
+    </tbody>
+  </table>
+  <p class="pequeno">Una «celda» es una casilla de la matriz con fila y columna impares. La matriz mide (2·filas + 1) × (2·columnas + 1) porque entre dos celdas siempre hay una casilla de pared. El generador deja 2C − 1 casillas libres (C celdas más las C − 1 paredes que derriba) y luego abre algunas paredes extra para crear ciclos: por ejemplo, en Fácil, 2 × 96 − 1 + 6 = 197.</p>
+
+  <h3>6.4 Controles</h3>
+  <p class="tabla-titulo"><b>Tabla 3.</b> Teclas y estructura que usa cada acción</p>
+  <table>
+    <thead><tr><th>Tecla o botón</th><th>Acción</th><th>Estructura o algoritmo</th></tr></thead>
+    <tbody>
+      <tr><td>Flechas o W A S D</td><td>Mover la ficha</td><td>Matriz (validar), Pila (apilar la posición anterior), Lista doble (registrar el paso)</td></tr>
+      <tr><td>Z</td><td>Deshacer un paso</td><td>Pila: <code>desapilar</code></td></tr>
+      <tr><td>B</td><td>Retroceder hasta la última bifurcación</td><td>Pila (<i>backtracking</i> manual)</td></tr>
+      <tr><td>H</td><td>Pista: próximas 5 casillas</td><td>BFS con Cola</td></tr>
+      <tr><td>N</td><td>Nuevo laberinto</td><td>Generador recursivo</td></tr>
+      <tr><td>DFS · Pila / DFS · Recursivo / BFS · Cola</td><td>Resolver con animación</td><td>Pila / pila de llamadas / Cola</td></tr>
+      <tr><td>Comparar</td><td>Ejecutar los tres algoritmos y comparar</td><td>DFS, DFS recursivo y BFS</td></tr>
+      <tr><td>« / Reproducir / »</td><td>Repetición de la partida</td><td>Lista doble: <code>getAnterior</code> / <code>getSiguiente</code></td></tr>
+      <tr><td>Ver ranking completo</td><td>Ranking ordenado y búsqueda de jugadores</td><td>MergeSort y HashMap</td></tr>
+      <tr><td>F1</td><td>Ayuda</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.5 Flujo del sistema</h3>
+  <p>Al iniciar, el programa carga el archivo de puntajes y llena la lista, el árbol y la tabla hash. Luego genera un laberinto y espera las acciones del jugador. Cada movimiento actualiza la pila, la lista y la matriz de pisadas. Si el jugador pide resolver, el algoritmo elegido calcula el orden de visita y el camino, y un temporizador los anima casilla por casilla. Al llegar a la salida, BFS calcula el camino más corto, se calcula el puntaje y, si la partida no fue asistida, se registra en las tres estructuras y en el archivo. El diagrama de flujo completo está en la figura 7.</p>
+</section>
+
+<!-- ============================================================ 7. ARQUITECTURA -->
+<section class="capitulo continuo" id="s7">
+  <h2><span class="num">7.</span>Arquitectura y diseño del sistema</h2>
+
+  <h3 id="s7-1">7.1 Patrón Modelo-Vista-Controlador (MVC)</h3>
+  <p>El sistema aplica el patrón <b>MVC</b> (Krasner y Pope, 1988), que separa los datos y las reglas, la presentación y el manejo de eventos:</p>
+  <ul>
+    <li><b>Modelo</b> (paquetes <code>modelo</code>, <code>algoritmos</code>, <code>servicio</code>, <code>persistencia</code> y <code>estructuras</code>): el laberinto, la partida, los puntajes, los algoritmos y las estructuras. No conoce la interfaz; no importa ninguna clase de Swing.</li>
+    <li><b>Vista</b> (paquete <code>vista</code>): ventanas, paneles y diálogos. Solo dibuja el estado que recibe y expone sus botones; no decide nada del juego.</li>
+    <li><b>Controlador</b> (paquete <code>controlador</code>): <code>ControladorJuego</code> recibe los eventos del teclado y de los botones, llama al modelo, maneja los temporizadores (cronómetro y animaciones) y actualiza la vista.</li>
+  </ul>
+  <p>La ventaja práctica se notó al probar: las 131 pruebas automáticas ejercitan todo el modelo sin abrir ninguna ventana, y la interfaz se rediseñó varias veces sin tocar los algoritmos.</p>
+
+  <h3 id="s7-2">7.2 Patrón Strategy y buenas prácticas</h3>
+  <p>Los tres algoritmos de búsqueda aplican el patrón <b>Strategy</b> (Gamma et al., 1994): extienden la clase abstracta <code>AlgoritmoBusqueda</code>, que declara <code>resolver(laberinto, origen, destino)</code> y devuelve un <code>ResultadoBusqueda</code> (orden de visita, camino, tiempo y pico de la estructura). El controlador guarda los tres objetos como <code>AlgoritmoBusqueda</code> y los ejecuta sin saber cuál es cuál; por eso la animación, la comparación y las pruebas usan el mismo código para los tres. Agregar un algoritmo nuevo, por ejemplo A*, solo requeriría una clase más.</p>
+  <p>Otras prácticas aplicadas:</p>
+  <ul>
+    <li><b>Encapsulamiento:</b> todos los atributos son privados y se accede a ellos con métodos; los objetos inmutables (<code>Posicion</code>, <code>Puntaje</code>) no tienen <i>setters</i>.</li>
+    <li><b>Genéricos:</b> <code>Pila&lt;T&gt;</code>, <code>Cola&lt;T&gt;</code>, <code>ListaDoble&lt;T&gt;</code> y <code>ArbolBST&lt;T extends Comparable&lt;T&gt;&gt;</code> sirven para cualquier tipo y se usan con <code>Posicion</code>, <code>Puntaje</code>, <code>Integer</code> y <code>String</code>.</li>
+    <li><b>Enumeraciones</b> para los valores fijos: <code>Direccion</code>, <code>Dificultad</code> y <code>CriterioOrden</code>.</li>
+    <li><b>Excepción propia</b> <code>EstructuraVaciaException</code>, que se lanza al desapilar o desencolar una estructura vacía, y validación de todos los parámetros con <code>IllegalArgumentException</code>.</li>
+    <li><b>Documentación:</b> las 40 clases tienen un comentario de cabecera que explica su propósito, y los métodos principales indican qué hacen, su caso base cuando son recursivos y su complejidad.</li>
+    <li><b>Nombres en español y en camelCase</b>, como se trabajó en clase.</li>
+  </ul>
+
+  <h3 id="s7-3">7.3 Organización de paquetes en Java</h3>
+  <p class="tabla-titulo"><b>Tabla 4.</b> Paquetes del proyecto (40 clases, 4 757 líneas de código fuente)</p>
+  <table>
+    <thead><tr><th>Paquete</th><th>Clases</th><th class="n">Líneas</th><th>Responsabilidad</th><th>Capa</th></tr></thead>
+    <tbody>
+      <tr><td><code>laberinto.app</code></td><td>LaberintoApp, ManejadorErrores</td><td class="n">84</td><td>Punto de entrada y manejador global de errores</td><td>Arranque</td></tr>
+      <tr><td><code>laberinto.vista</code></td><td>VentanaPrincipal, PanelLaberinto, PanelControl, PanelInformacion, DialogoRanking, DialogoComparacion, ModeloTablaRanking, Tarjeta, BotonPlano, IconoColor, Tema, Comandos</td><td class="n">1 746</td><td>Interfaz Swing: ventana, dibujo del laberinto, paneles y diálogos</td><td>Vista</td></tr>
+      <tr><td><code>laberinto.controlador</code></td><td>ControladorJuego</td><td class="n">573</td><td>Eventos, temporizadores, animaciones y coordinación</td><td>Controlador</td></tr>
+      <tr><td><code>laberinto.modelo</code></td><td>Laberinto, Partida, Puntaje, Jugador, Posicion, Direccion, Dificultad, CriterioOrden</td><td class="n">778</td><td>Datos y reglas del juego</td><td>Modelo</td></tr>
+      <tr><td><code>laberinto.algoritmos</code></td><td>AlgoritmoBusqueda, ResolverDFS, ResolverDFSRecursivo, ResolverBFS, ResultadoBusqueda, GeneradorLaberinto, Ordenamiento</td><td class="n">605</td><td>Generación, búsqueda y ordenamiento</td><td>Modelo</td></tr>
+      <tr><td><code>laberinto.servicio</code></td><td>GestorPuntajes</td><td class="n">153</td><td>Ranking con lista doble, BST y HashMap</td><td>Modelo</td></tr>
+      <tr><td><code>laberinto.persistencia</code></td><td>ArchivoPuntajes</td><td class="n">120</td><td>Lectura y escritura del archivo CSV</td><td>Modelo</td></tr>
+      <tr><td><code>laberinto.estructuras</code></td><td>Pila, Cola, ListaDoble, ArbolBST, Nodo, NodoDoble, NodoArbol, EstructuraVaciaException</td><td class="n">698</td><td>Estructuras de datos propias y genéricas</td><td>Modelo</td></tr>
+      <tr><td><code>laberinto.pruebas</code> (carpeta <code>test</code>)</td><td>PruebasLaberinto, ExperimentoAlgoritmos</td><td class="n">771</td><td>131 pruebas automáticas y 4 experimentos</td><td>Pruebas</td></tr>
+    </tbody>
+  </table>
+  <p>Las dependencias van en un solo sentido: <code>app</code> crea la vista, el controlador y el gestor; el controlador usa la vista y el modelo; el modelo usa las estructuras; y las estructuras no dependen de nadie. No hay dependencias circulares entre paquetes.</p>
+
+  <h3 id="s7-4">7.4 Diagrama de arquitectura general</h3>
+  <p>La figura 1 muestra las capas, los paquetes y el sentido de las dependencias. Las figuras de esta sección se presentan en páginas horizontales para que se lean con claridad; las versiones vectoriales (SVG) y en imagen (PNG) están en la carpeta <code>docs/diagramas</code> del repositorio.</p>
+
+  <h3 id="s7-5">7.5 Diagramas de clases (UML)</h3>
+  <p>Los diagramas de clases se dividieron por tema para que cada uno se lea sin esfuerzo. Usan la notación UML estándar: <b>+</b> público, <b>−</b> privado, <b>#</b> protegido, métodos subrayados para los estáticos y en cursiva para los abstractos; la flecha con triángulo hueco indica herencia, la línea punteada con triángulo indica implementación de una interfaz, el rombo lleno indica composición y la flecha punteada indica dependencia («usa»).</p>
+  <ul>
+    <li><b>Figura 2 — MVC:</b> la ventana, sus paneles, el controlador y las clases del modelo que usa.</li>
+    <li><b>Figura 3 — Estructuras:</b> Pila, Cola, ListaDoble y ArbolBST con sus nodos.</li>
+    <li><b>Figura 4 — Modelo:</b> Laberinto, Partida, Puntaje, Jugador, Posicion y las enumeraciones.</li>
+    <li><b>Figura 5 — Algoritmos:</b> el patrón Strategy de la búsqueda, el generador y el ordenamiento.</li>
+    <li><b>Figura 6 — Ranking:</b> GestorPuntajes con sus tres estructuras y el archivo.</li>
+  </ul>
+
+  <h3 id="s7-6">7.6 Diagrama de flujo y diagrama de secuencia</h3>
+  <p>La figura 7 es el diagrama de flujo de una partida, desde que se abre el programa hasta que se registra el puntaje. La figura 8 es el diagrama de secuencia de lo que ocurre al ganar: el controlador pide el camino más corto a BFS, crea el puntaje y el gestor lo agrega a la lista, al árbol, a la tabla hash y al archivo.</p>
+</section>
+
+<div class="lamina"><figure><img src="../diagramas/arquitectura.svg" alt="Arquitectura"><figcaption><b>Figura 1.</b> Arquitectura general por capas (MVC) y paquetes de Java. Las flechas indican «usa» o «depende de».</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/uml-mvc.svg" alt="UML MVC"><figcaption><b>Figura 2.</b> Diagrama de clases de la arquitectura MVC: vista, controlador y modelo.</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/uml-estructuras.svg" alt="UML estructuras"><figcaption><b>Figura 3.</b> Diagrama de clases de las estructuras de datos propias (paquete <i>estructuras</i>).</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/uml-modelo.svg" alt="UML modelo"><figcaption><b>Figura 4.</b> Diagrama de clases del modelo del juego (paquete <i>modelo</i>).</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/uml-algoritmos.svg" alt="UML algoritmos"><figcaption><b>Figura 5.</b> Diagrama de clases de los algoritmos: patrón Strategy de la búsqueda, generador recursivo y ordenamiento.</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/uml-ranking.svg" alt="UML ranking"><figcaption><b>Figura 6.</b> Diagrama de clases del ranking: GestorPuntajes combina ListaDoble, ArbolBST y HashMap, y guarda en ArchivoPuntajes.</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/flujo-juego.svg" alt="Diagrama de flujo"><figcaption><b>Figura 7.</b> Diagrama de flujo de una partida.</figcaption></figure></div>
+<div class="lamina"><figure><img src="../diagramas/secuencia-registrar.svg" alt="Diagrama de secuencia"><figcaption><b>Figura 8.</b> Diagrama de secuencia al ganar una partida y registrar el puntaje.</figcaption></figure></div>
+
+<!-- ============================================================ 8. ESTRUCTURAS -->
+<section class="capitulo continuo" id="s8">
+  <h2><span class="num">8.</span>Estructuras de datos implementadas</h2>
+  <p>El proyecto usa <b>siete estructuras</b>, más del doble del mínimo exigido. La pila, la cola, la lista doble y el árbol se programaron desde cero en el paquete <code>laberinto.estructuras</code>, con nodos enlazados y genéricos, siguiendo lo visto en clase con la clase <code>Nodo</code>. De la biblioteca estándar solo se usa <code>HashMap</code>, que es la tabla hash estudiada en la materia.</p>
+  <p class="tabla-titulo"><b>Tabla 5.</b> Resumen de las estructuras de datos</p>
+  <table>
+    <thead><tr><th>Estructura</th><th>Tipo</th><th>Implementación</th><th>Dónde se usa</th><th>Operación clave y costo</th></tr></thead>
+    <tbody>
+      <tr><td>Matriz <code>int[][]</code></td><td>Lineal, estática</td><td>Arreglo de Java</td><td><code>Laberinto</code>, matrices <code>visitado</code>, <code>padre</code> y <code>pisadas</code></td><td><code>esCamino(f, c)</code>: O(1)</td></tr>
+      <tr><td>Pila <code>Pila&lt;T&gt;</code></td><td>Lineal, dinámica</td><td>Propia (nodos simples)</td><td>Deshacer de <code>Partida</code>; ruta actual de <code>ResolverDFS</code></td><td><code>apilar</code>, <code>desapilar</code>, <code>verCima</code>: O(1)</td></tr>
+      <tr><td>Cola <code>Cola&lt;T&gt;</code></td><td>Lineal, dinámica</td><td>Propia (nodos simples)</td><td>Frontera de <code>ResolverBFS</code> (pistas y camino óptimo)</td><td><code>encolar</code>, <code>desencolar</code>: O(1)</td></tr>
+      <tr><td>Lista doble <code>ListaDoble&lt;T&gt;</code></td><td>Lineal, dinámica</td><td>Propia (nodos dobles)</td><td>Recorrido de la partida, orden de visita y camino de cada algoritmo, historial del ranking</td><td><code>agregarFinal</code>, <code>agregarInicio</code>: O(1)</td></tr>
+      <tr><td>Árbol BST <code>ArbolBST&lt;T&gt;</code></td><td>No lineal, dinámica</td><td>Propia (nodos de árbol)</td><td>Ranking por puntos en <code>GestorPuntajes</code></td><td><code>insertar</code>: O(h); Top 5: O(h + 5)</td></tr>
+      <tr><td>Tabla hash <code>HashMap&lt;String, Jugador&gt;</code></td><td>No lineal (asociativa)</td><td>Biblioteca estándar</td><td>Perfil de cada jugador en <code>GestorPuntajes</code></td><td><code>get</code>, <code>put</code>, <code>containsKey</code>: O(1) promedio</td></tr>
+      <tr><td>Grafo implícito</td><td>No lineal</td><td>Sobre la matriz</td><td>Recorridos de DFS y BFS</td><td>Vecinos de una casilla: O(1)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s8-1">8.1 Matriz bidimensional</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td>La clase <code>Laberinto</code> guarda el tablero en <code>int[][] mapa</code> (0 = camino, 1 = pared). Los algoritmos usan además <code>boolean[][] visitado</code> y <code>Posicion[][] padre</code>, y la partida usa <code>int[][] pisadas</code> para dibujar el rastro del jugador.</td></tr>
+    <tr><td>Por qué se eligió</td><td>Un laberinto en cuadrícula es una tabla de filas y columnas. Cada movimiento y cada paso de un algoritmo pregunta «¿esta casilla es camino?», y la matriz responde en O(1).</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Frente a una lista de adyacencia, no hay que construir ni guardar aristas: los vecinos se calculan sumando el desplazamiento de cada <code>Direccion</code>. Frente a una lista de casillas libres, no hay que buscar: el acceso es directo por índice. Su costo es O(F·C) de memoria, incluidas las paredes, que en un laberinto son casi la mitad de las casillas.</td></tr>
+  </table></div>
+<pre><span class="cm">// Laberinto.java: consulta O(1), con validación de rango</span>
+public boolean esCamino(int fila, int columna) {
+    return enRango(fila, columna) &amp;&amp; mapa[fila][columna] == CAMINO;
+}</pre>
+
+  <h3 id="s8-2">8.2 Pila (LIFO)</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td>(1) <code>Partida.pilaDeshacer</code>: antes de cada movimiento se apila la posición anterior; deshacer (Z) desapila y retroceder (B) desapila hasta una bifurcación. (2) <code>ResolverDFS</code>: la pila guarda la ruta actual desde el origen; se apila para avanzar y se desapila para retroceder.</td></tr>
+    <tr><td>Por qué se eligió</td><td>Ambos problemas son LIFO: lo último que hizo el jugador es lo primero que se deshace, y DFS retrocede siempre desde el último paso que dio.</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Implementada con nodos enlazados, <code>apilar</code> y <code>desapilar</code> son O(1) siempre, sin redimensionar un arreglo. Frente a la recursión (DFS recursivo), la pila explícita no depende del tamaño de la pila de llamadas de Java y permite medir su tamaño máximo. Frente a usar una lista general, el TAD Pila solo permite las operaciones correctas, lo que evita errores.</td></tr>
+  </table></div>
+<pre><span class="cm">// Pila.java: el nuevo nodo apunta a la cima anterior. O(1)</span>
+public void apilar(T dato) {
+    cima = new Nodo&lt;&gt;(dato, cima);
+    tamano++;
+}
+public T desapilar() {
+    if (estaVacia()) {
+        throw new EstructuraVaciaException("La pila está vacía: no hay nada que desapilar");
+    }
+    T dato = cima.getDato();
+    cima = cima.getSiguiente();
+    tamano--;
+    return dato;
+}</pre>
+
+  <h3 id="s8-3">8.3 Cola (FIFO)</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td><code>ResolverBFS</code> guarda en la cola las casillas descubiertas que falta procesar (la «frontera»). BFS se usa en tres lugares: el botón «BFS · Cola», las pistas (H) y el cálculo del camino más corto al ganar, que define la eficiencia del puntaje.</td></tr>
+    <tr><td>Por qué se eligió</td><td>Al atender las casillas en el orden en que se descubren, BFS procesa primero todas las de distancia 1, luego las de distancia 2, etc. Por eso, la primera vez que llega a la salida lo hace por el camino más corto.</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Con referencias a <code>frente</code> y <code>fin</code>, <code>encolar</code> y <code>desencolar</code> son O(1). Con un arreglo simple, sacar del frente obliga a correr todos los elementos (O(n)), y un arreglo circular necesita redimensionarse cuando se llena. Si se usara una pila en su lugar, el algoritmo sería DFS y perdería la garantía del camino más corto.</td></tr>
+  </table></div>
+<pre><span class="cm">// Cola.java: se enlaza después del último. O(1)</span>
+public void encolar(T dato) {
+    Nodo&lt;T&gt; nuevo = new Nodo&lt;&gt;(dato, null);
+    if (estaVacia()) { frente = nuevo; fin = nuevo; }
+    else { fin.setSiguiente(nuevo); fin = nuevo; }
+    tamano++;
+}
+public T desencolar() {
+    if (estaVacia()) {
+        throw new EstructuraVaciaException("La cola está vacía: no hay nada que desencolar");
+    }
+    T dato = frente.getDato();
+    frente = frente.getSiguiente();
+    if (frente == null) { fin = null; }   <span class="cm">// se sacó el último elemento</span>
+    tamano--;
+    return dato;
+}</pre>
+
+  <h3 id="s8-4">8.4 Lista doblemente enlazada</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td>(1) <code>Partida.recorrido</code>: cada casilla que pisa el jugador se agrega al final. (2) <code>ResultadoBusqueda</code>: el orden de visita y el camino de cada algoritmo. (3) <code>GestorPuntajes.historial</code>: todas las partidas en orden cronológico, que luego se copian a un arreglo para ordenarlas con MergeSort.</td></tr>
+    <tr><td>Por qué se eligió</td><td>La repetición de la partida avanza (») con <code>getSiguiente()</code> y retrocede («) con <code>getAnterior()</code>, ambos en O(1). Además, los caminos se construyen desde la salida hacia la entrada, y <code>agregarInicio</code> en O(1) permite armarlos en el orden correcto sin invertirlos después.</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Una lista simple no puede retroceder en O(1). Un <code>ArrayList</code> inserta al inicio en O(n), porque corre todos los elementos, y se redimensiona al crecer. La desventaja de la lista es el acceso por índice en O(n); por eso nunca se recorre con <code>obtener(i)</code> dentro de un bucle, sino nodo a nodo.</td></tr>
+  </table></div>
+<pre><span class="cm">// ListaDoble.java: O(1) gracias a las referencias inicio y fin</span>
+public void agregarInicio(T dato) {
+    if (estaVacia()) {
+        inicio = new NodoDoble&lt;&gt;(dato, null, null);
+        fin = inicio;
+    } else {
+        NodoDoble&lt;T&gt; nuevo = new NodoDoble&lt;&gt;(dato, null, inicio);
+        inicio.setAnterior(nuevo);
+        inicio = nuevo;
+    }
+    cantidad++;
+}</pre>
+
+  <h3 id="s8-5">8.5 Árbol binario de búsqueda (BST)</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td><code>GestorPuntajes.arbolRanking</code> guarda todos los puntajes ordenados por puntos (<code>Puntaje</code> implementa <code>Comparable</code>). El panel «Top 5» se llena con <code>obtenerMayores(5)</code> y la posición que se muestra al ganar se calcula con <code>contarMayores(puntaje) + 1</code>.</td></tr>
+    <tr><td>Por qué se eligió</td><td>El ranking se consulta cada vez que se gana una partida o se abre el juego. El árbol queda ordenado en el momento de insertar, de modo que el Top 5 sale de un recorrido <b>inorden inverso</b> (derecho, raíz, izquierdo) que se detiene al juntar 5 datos, sin ordenar nada.</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Ordenar todos los puntajes para mostrar solo 5 cuesta O(n log n); el árbol lo hace en O(h + 5). Mantener un arreglo ordenado cuesta O(n) por inserción, porque hay que correr los elementos. Un <i>heap</i> (cola de prioridad) da el máximo rápido, pero no permite recorrer en orden ni contar cuántos hay por encima de un puntaje. Su punto débil es que no se autobalancea: con datos ya ordenados degenera en una lista (sección 13.5).</td></tr>
+  </table></div>
+  <p>Los empates van al subárbol izquierdo. Así, en el recorrido inorden inverso aparece primero el puntaje que se registró antes, igual que en el ranking completo ordenado con MergeSort, que es estable. La figura 9 muestra el árbol que se forma al insertar seis puntajes; en la sección 9.2 se sigue paso a paso la recursión de sus métodos.</p>
+  <figure>
+    <svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232" font-family="Segoe UI, Arial, sans-serif">
+      <g stroke="#94a3b8" stroke-width="1.6">
+        <line x1="280" y1="40" x2="150" y2="110"/><line x1="280" y1="40" x2="410" y2="110"/>
+        <line x1="150" y1="110" x2="80" y2="180"/><line x1="410" y1="110" x2="340" y2="180"/><line x1="410" y1="110" x2="480" y2="180"/>
+      </g>
+      <g font-size="11" fill="#64748b" font-style="italic">
+        <text x="196" y="68">≤</text><text x="355" y="68">&gt;</text><text x="101" y="140">≤</text><text x="358" y="140">≤</text><text x="452" y="140">&gt;</text>
+      </g>
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="222" y="20" width="116" height="40" rx="8" fill="#e0e7ff" stroke="#2563eb" stroke-width="1.4"/><text x="280" y="37" font-weight="700" fill="#0f2a5c">Ana</text><text x="280" y="53" fill="#1d4ed8">850 · raíz</text>
+        <rect x="92" y="90" width="116" height="40" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="150" y="107" font-weight="700" fill="#0f2a5c">Sofía</text><text x="150" y="123" fill="#1d4ed8">850</text>
+        <rect x="352" y="90" width="116" height="40" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="410" y="107" font-weight="700" fill="#0f2a5c">Luis</text><text x="410" y="123" fill="#1d4ed8">1200</text>
+        <rect x="22" y="160" width="116" height="40" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="80" y="177" font-weight="700" fill="#0f2a5c">Valeria</text><text x="80" y="193" fill="#1d4ed8">600</text>
+        <rect x="282" y="160" width="116" height="40" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><text x="340" y="177" font-weight="700" fill="#0f2a5c">Carlos</text><text x="340" y="193" fill="#1d4ed8">1200</text>
+        <rect x="422" y="160" width="116" height="40" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/><text x="480" y="177" font-weight="700" fill="#0f2a5c">Diego</text><text x="480" y="193" fill="#c2410c">1500 · máximo</text>
+      </g>
+      <text x="280" y="224" text-anchor="middle" font-size="11.5" fill="#475569">Orden de inserción: Ana 850, Luis 1200, Sofía 850, Diego 1500, Carlos 1200, Valeria 600 · altura = 3</text>
+    </svg>
+    <figcaption><b>Figura 9.</b> BST del ranking después de insertar seis puntajes (salida real de <code>ArbolBST</code>). Inorden: Valeria, Sofía, Ana, Carlos, Luis, Diego. Inorden inverso (Top 3): Diego 1500, Luis 1200, Carlos 1200.</figcaption>
+  </figure>
+
+  <h3 id="s8-6">8.6 Tabla hash (HashMap)</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td><code>GestorPuntajes.jugadores</code> es un <code>HashMap&lt;String, Jugador&gt;</code>. La clave es el nombre normalizado (sin espacios a los lados y en minúsculas, para que «Ana» y «ana» sean la misma persona) y el valor es el perfil del jugador: partidas jugadas, mejor puntaje y promedio. Lo usa el botón «Buscar jugador (HashMap)» del ranking.</td></tr>
+    <tr><td>Por qué se eligió</td><td>Buscar a un jugador por su nombre es una búsqueda por clave exacta, el caso ideal de una tabla hash: O(1) en promedio, sin importar cuántas partidas haya registradas.</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Recorrer la lista del historial cuesta O(n) por búsqueda (276 veces más lento con 20 000 jugadores, sección 13.5). Un BST ordenado por nombre costaría O(log n) en promedio, pero no se necesita orden alfabético para buscar. La contra es que la tabla hash no mantiene ningún orden; por eso el ranking usa además el árbol y MergeSort.</td></tr>
+  </table></div>
+<pre><span class="cm">// GestorPuntajes.java: actualizar el perfil del jugador</span>
+String clave = Jugador.clave(puntaje.getJugador());   <span class="cm">// nombre.trim().toLowerCase()</span>
+if (!jugadores.containsKey(clave)) {                    <span class="cm">// O(1) promedio</span>
+    jugadores.put(clave, new Jugador(puntaje.getJugador()));
+}
+jugadores.get(clave).registrar(puntaje);</pre>
+
+  <h3 id="s8-7">8.7 Grafo implícito</h3>
+  <div class="ficha"><table>
+    <tr><td>Dónde se aplica</td><td>DFS y BFS tratan el laberinto como un grafo: cada casilla libre es un vértice y cada par de casillas libres vecinas (arriba, derecha, abajo o izquierda) forma una arista. Los vecinos se obtienen con <code>posicion.mover(direccion)</code> y <code>laberinto.esCamino(vecino)</code>.</td></tr>
+    <tr><td>Por qué se eligió</td><td>DFS y BFS son algoritmos de grafos. Ver el laberinto como grafo permite aplicarlos sin cambiar nada y razonar su complejidad como O(V + E).</td></tr>
+    <tr><td>Ventajas frente a otras opciones</td><td>Un grafo explícito (lista de adyacencia) gastaría memoria extra para guardar aristas que la matriz ya define. En una cuadrícula cada vértice tiene a lo sumo 4 vecinos, así que E ≤ 2V y O(V + E) = O(V).</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================================================ 9. ALGORITMOS -->
+<section class="capitulo continuo" id="s9">
+  <h2><span class="num">9.</span>Algoritmos implementados</h2>
+
+  <h3 id="s9-1">9.1 Algoritmos de ordenamiento: MergeSort</h3>
+  <h4>Algoritmo usado</h4>
+  <p><code>Ordenamiento.mergeSort(Puntaje[] arreglo, CriterioOrden criterio)</code> ordena el ranking completo cada vez que el usuario abre el diálogo de ranking o cambia el criterio o el filtro de dificultad. La enumeración <code>CriterioOrden</code> define seis criterios: <b>mayor puntaje</b>, <b>menor tiempo</b> (los mejores tiempos, como pide la propuesta del lineamiento), <b>menos movimientos</b>, <b>mayor eficiencia</b>, <b>nombre (A–Z)</b> y <b>más recientes</b>. Cada criterio tiene su propio método <code>comparar(a, b)</code>, así que el mismo MergeSort sirve para todos. Además se implementó <code>Ordenamiento.burbuja</code>, que solo se usa en las pruebas y los experimentos para comparar.</p>
+
+  <h4>Justificación de la elección</h4>
+  <ul>
+    <li><b>O(n log n) en todos los casos.</b> A diferencia de QuickSort, cuyo peor caso es O(n²), MergeSort no depende del orden de la entrada. Esto importa porque el historial llega ordenado por fecha, y al cambiar de criterio la entrada puede estar casi ordenada o invertida.</li>
+    <li><b>Es estable.</b> Si dos jugadores empatan en puntos, el que lo logró primero queda primero. En un ranking, ese es el desempate justo. QuickSort no es estable.</li>
+    <li><b>Es recursivo</b> (divide y vencerás), así que también aporta al requisito de recursividad y se explica con un árbol de llamadas.</li>
+    <li><b>Su costo extra es aceptable:</b> O(n) de memoria para el arreglo auxiliar. Con 20 000 puntajes son 20 000 referencias, unos 80 KB.</li>
+  </ul>
+
+  <h4>Pseudocódigo</h4>
+<pre class="pseudo"><span class="kw">ALGORITMO</span> MergeSort(A, aux, izq, der, criterio)
+    <span class="kw">SI</span> izq ≥ der <span class="kw">ENTONCES RETORNAR</span>                  <span class="cm">// caso base: 0 o 1 elemento</span>
+    medio ← izq + (der − izq) / 2                   <span class="cm">// evita desbordar int</span>
+    MergeSort(A, aux, izq, medio, criterio)         <span class="cm">// ordenar la mitad izquierda</span>
+    MergeSort(A, aux, medio + 1, der, criterio)     <span class="cm">// ordenar la mitad derecha</span>
+    Mezclar(A, aux, izq, medio, der, criterio)      <span class="cm">// unir las dos mitades</span>
+
+<span class="kw">ALGORITMO</span> Mezclar(A, aux, izq, medio, der, criterio)
+    <span class="kw">PARA</span> k ← izq <span class="kw">HASTA</span> der: aux[k] ← A[k]
+    i ← izq;  j ← medio + 1
+    <span class="kw">PARA</span> k ← izq <span class="kw">HASTA</span> der
+        <span class="kw">SI</span> i &gt; medio <span class="kw">ENTONCES</span>                          <span class="cm">// se acabó la izquierda</span>
+            A[k] ← aux[j];  j ← j + 1
+        <span class="kw">SINO SI</span> j &gt; der <span class="kw">ENTONCES</span>                       <span class="cm">// se acabó la derecha</span>
+            A[k] ← aux[i];  i ← i + 1
+        <span class="kw">SINO SI</span> criterio(aux[j], aux[i]) &lt; 0 <span class="kw">ENTONCES</span>  <span class="cm">// el derecho va antes</span>
+            A[k] ← aux[j];  j ← j + 1
+        <span class="kw">SINO</span>                                           <span class="cm">// empate: el izquierdo (estable)</span>
+            A[k] ← aux[i];  i ← i + 1</pre>
+
+  <h4>Ejemplo de ejecución</h4>
+  <p>Se ordenan por <b>mayor puntaje</b> seis puntajes en el orden en que se jugaron: Ana 850, Luis 1200, Sofía 850, Diego 1500, Carlos 1200 y Valeria 600. La tabla 6 muestra cada nivel de la recursión: primero se divide hasta tramos de un elemento (caso base) y luego se mezcla de abajo hacia arriba.</p>
+  <p class="tabla-titulo"><b>Tabla 6.</b> Prueba de escritorio de MergeSort (criterio: mayor puntaje)</p>
+  <table>
+    <thead><tr><th>Paso</th><th>Llamada (izq, der)</th><th>Acción</th><th>Resultado del tramo</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>(0, 5), medio = 2</td><td>Divide en [0..2] y [3..5]</td><td>—</td></tr>
+      <tr><td class="c">2</td><td>(0, 2), medio = 1</td><td>Divide en [0..1] y [2..2]</td><td>—</td></tr>
+      <tr><td class="c">3</td><td>(0, 1), medio = 0</td><td>(0, 0) y (1, 1) son casos base; mezcla: 1200 va antes que 850</td><td>Luis 1200, Ana 850</td></tr>
+      <tr><td class="c">4</td><td>(0, 2)</td><td>Mezcla con Sofía 850; empate Ana–Sofía: va el izquierdo (Ana)</td><td>Luis 1200, Ana 850, Sofía 850</td></tr>
+      <tr><td class="c">5</td><td>(3, 4), medio = 3</td><td>Casos base; mezcla Diego y Carlos</td><td>Diego 1500, Carlos 1200</td></tr>
+      <tr><td class="c">6</td><td>(3, 5)</td><td>Mezcla con Valeria 600</td><td>Diego 1500, Carlos 1200, Valeria 600</td></tr>
+      <tr><td class="c">7</td><td>(0, 5)</td><td>Mezcla final; empate Luis–Carlos: va el izquierdo (Luis)</td><td><b>Diego 1500, Luis 1200, Carlos 1200, Ana 850, Sofía 850, Valeria 600</b></td></tr>
+    </tbody>
+  </table>
+  <p>El resultado coincide con la salida real del programa. Los dos empates (Luis–Carlos y Ana–Sofía) conservan el orden en que se jugaron, que es la estabilidad que justifica la elección. La profundidad de la recursión es ⌈log₂ 6⌉ = 3 niveles y cada nivel mezcla, en total, los 6 elementos: de ahí el costo n · log n.</p>
+
+  <h3 id="s9-2">9.2 Algoritmos recursivos</h3>
+  <p>El proyecto tiene <b>cuatro usos reales de la recursividad</b>, todos con un papel en el juego y no solo como ejercicio:</p>
+  <p class="tabla-titulo"><b>Tabla 7.</b> Funciones recursivas implementadas</p>
+  <table>
+    <thead><tr><th>Método</th><th>Caso base</th><th>Caso recursivo</th><th>Técnica</th></tr></thead>
+    <tbody>
+      <tr><td><code>GeneradorLaberinto.excavar(f, c)</code></td><td>Ninguna celda vecina sigue cerrada: el método termina y vuelve a la celda anterior.</td><td>Derriba la pared hacia una vecina cerrada (en orden aleatorio) y excava desde ella.</td><td><i>Backtracking</i></td></tr>
+      <tr><td><code>ResolverDFSRecursivo.buscar(p, prof)</code></td><td>(1) Pared, fuera del mapa o ya visitada → <code>false</code>. (2) Es la salida → <code>true</code>.</td><td>Prueba las 4 direcciones; si alguna llega a la salida, agrega <code>p</code> al inicio del camino y devuelve <code>true</code>.</td><td><i>Backtracking</i></td></tr>
+      <tr><td><code>Ordenamiento.mergeSort(a, aux, izq, der, c)</code></td><td><code>izq ≥ der</code>: tramo de 0 o 1 elemento.</td><td>Ordena cada mitad y las mezcla.</td><td>Divide y vencerás</td></tr>
+      <tr><td><code>ArbolBST</code>: <code>insertar</code>, <code>contiene</code>, <code>altura</code>, <code>inorden</code>, <code>inordenInverso</code>, <code>contarMayores</code></td><td>Nodo <code>null</code> (subárbol vacío); en <code>contiene</code>, también encontrar el dato.</td><td>Baja por el subárbol izquierdo y/o derecho según la regla del BST.</td><td>Recursión estructural</td></tr>
+    </tbody>
+  </table>
+
+  <h4>a) Generación del laberinto: <code>excavar</code></h4>
+<pre class="pseudo"><span class="kw">PROCEDIMIENTO</span> excavar(f, c)
+    abrir(f, c)
+    direcciones ← mezclar(ARRIBA, DERECHA, ABAJO, IZQUIERDA)     <span class="cm">// Fisher-Yates, O(4)</span>
+    <span class="kw">PARA CADA</span> d <span class="kw">EN</span> direcciones
+        (vf, vc) ← (f + 2·d.fila, c + 2·d.columna)               <span class="cm">// vecina a 2 casillas</span>
+        <span class="kw">SI</span> (vf, vc) está dentro del borde <span class="kw">Y</span> sigue siendo pared <span class="kw">ENTONCES</span>
+            abrir(f + d.fila, c + d.columna)                     <span class="cm">// derribar la pared del medio</span>
+            excavar(vf, vc)                                      <span class="cm">// llamada recursiva</span>
+    <span class="cm">// caso base implícito: si ninguna vecina está cerrada, el método termina (retrocede)</span></pre>
+  <p><b>Ejemplo con 2 × 2 celdas</b> (matriz de 5 × 5, todo pared al inicio), suponiendo que las mezclas dan primero ABAJO, luego DERECHA y luego ARRIBA: <code>excavar(1,1)</code> abre (1,1), ve que (3,1) está cerrada, derriba (2,1) y llama a <code>excavar(3,1)</code>; esta abre (3,1), derriba (3,2) y llama a <code>excavar(3,3)</code>; esta derriba (2,3) y llama a <code>excavar(1,3)</code>. En (1,3) todas las vecinas ya están abiertas o fuera del borde: es el <b>caso base</b> y la llamada termina. Las llamadas anteriores revisan sus direcciones restantes, no encuentran celdas cerradas y también terminan. El resultado tiene 4 celdas y 3 paredes derribadas: 2C − 1 = 7 casillas libres, conectadas sin ciclos (un árbol), y la recursión llegó a 4 niveles de profundidad.</p>
+<pre>Inicio    Final
+#####     #####
+#####     #.#.#
+#####  →  #.#.#
+#####     #...#
+#####     #####</pre>
+  <p>Como cada celda se excava una sola vez, el tiempo es O(C) y la profundidad máxima de la recursión también es O(C). Las pruebas verifican que el resultado sea un laberinto perfecto (exactamente 2C − 1 casillas libres), que el borde quede cerrado, que siempre exista un camino de E a S y que la misma semilla produzca el mismo laberinto.</p>
+
+  <h4>b) DFS recursivo: <code>buscar</code></h4>
+<pre class="pseudo"><span class="kw">FUNCIÓN</span> buscar(actual, profundidad): booleano
+    <span class="kw">SI</span> actual es pared <span class="kw">O</span> visitado[actual] <span class="kw">ENTONCES RETORNAR</span> falso   <span class="cm">// caso base 1</span>
+    visitado[actual] ← verdadero
+    <span class="kw">SI</span> actual = destino <span class="kw">ENTONCES</span>                                    <span class="cm">// caso base 2</span>
+        camino.agregarInicio(actual);  <span class="kw">RETORNAR</span> verdadero
+    <span class="kw">PARA CADA</span> d <span class="kw">EN</span> (ARRIBA, DERECHA, ABAJO, IZQUIERDA)              <span class="cm">// caso recursivo</span>
+        <span class="kw">SI</span> buscar(actual + d, profundidad + 1) <span class="kw">ENTONCES</span>
+            camino.agregarInicio(actual);  <span class="kw">RETORNAR</span> verdadero       <span class="cm">// se arma al volver</span>
+    <span class="kw">RETORNAR</span> falso                                                  <span class="cm">// ninguna sirvió</span></pre>
+  <p>Esta versión no usa una pila propia: usa la <b>pila de llamadas</b> de Java. Cada llamada activa es una casilla de la ruta actual y, cuando una llamada devuelve <code>false</code>, Java la «desapila» y el control vuelve a la casilla anterior. Explora en el mismo orden que el DFS con pila, y las pruebas comprueban que ambos visitan las mismas casillas y devuelven el mismo camino.</p>
+  <p><b>Ejemplo de ejecución</b> sobre el laberinto de 7 × 7 de la figura 10: <code>buscar((1,1), 1)</code> prueba ARRIBA, que es pared (caso base 1), y luego DERECHA, que abre la cadena <code>buscar((1,2), 2)</code> → … → <code>buscar((5,3), 11)</code>. Desde (5,3), ARRIBA lleva al callejón (4,3) → (3,3) → (3,2) → (3,1) → <code>buscar((2,1), 16)</code>: sus cuatro vecinas son pared o ya fueron visitadas, así que devuelve <code>false</code>, y las cinco llamadas del callejón también devuelven <code>false</code> una tras otra (<i>backtracking</i>). De vuelta en (5,3), IZQUIERDA llama a <code>buscar((5,2), 12)</code> y luego a <code>buscar((5,1), 13)</code>, que es la salida (caso base 2). Al volver, cada llamada inserta su casilla al inicio del camino: (5,1), (5,2), (5,3), …, (1,1). La profundidad máxima fue de <b>16 llamadas</b>, igual al pico de la pila del DFS iterativo.</p>
+  <p>Como un laberinto muy grande podría agotar la pila de llamadas, <code>resolver</code> captura <code>StackOverflowError</code> y lo convierte en un mensaje claro que recomienda usar DFS iterativo o BFS.</p>
+
+  <h4>c) MergeSort</h4>
+  <p>Su caso base, su caso recursivo y un ejemplo completo se presentaron en la sección 9.1 (tabla 6).</p>
+
+  <h4>d) Métodos recursivos del árbol BST</h4>
+<pre><span class="cm">// Caso base: lugar vacío, aquí va el nuevo nodo (hoja)</span>
+private NodoArbol&lt;T&gt; insertar(NodoArbol&lt;T&gt; nodo, T dato) {
+    if (nodo == null) {
+        return new NodoArbol&lt;&gt;(dato);
+    }
+    <span class="cm">// Caso recursivo: bajar a la izquierda (menor o igual) o a la derecha (mayor)</span>
+    if (dato.compareTo(nodo.getDato()) &lt;= 0) {
+        nodo.setIzquierdo(insertar(nodo.getIzquierdo(), dato));
+    } else {
+        nodo.setDerecho(insertar(nodo.getDerecho(), dato));
+    }
+    return nodo;
+}
+
+<span class="cm">// Cuántos datos son mayores que "dato": posición en el ranking = resultado + 1</span>
+private int contarMayores(NodoArbol&lt;T&gt; nodo, T dato) {
+    if (nodo == null) {
+        return 0;                                         <span class="cm">// caso base</span>
+    }
+    if (nodo.getDato().compareTo(dato) &gt; 0) {
+        return 1 + contarMayores(nodo.getIzquierdo(), dato)
+                 + contarMayores(nodo.getDerecho(), dato);
+    }
+    return contarMayores(nodo.getDerecho(), dato);        <span class="cm">// poda: a la izquierda no hay mayores</span>
+}</pre>
+  <p><b>Ejemplo</b> con el árbol de la figura 9, para saber en qué posición queda Ana con 850 puntos: en la raíz (Ana 850), 850 no es mayor que 850, así que se descarta el subárbol izquierdo (poda) y se baja a la derecha. Luis 1200 sí es mayor: cuenta 1 y se revisan sus dos hijos. Carlos 1200 es mayor (1) y sus hijos son <code>null</code> (caso base, 0); Diego 1500 es mayor (1) y sus hijos son <code>null</code>. Total: 1 + 1 + 1 = 3 mayores, así que Ana queda en la <b>posición 4</b>. La salida real del programa da el mismo resultado.</p>
+
+  <h3 id="s9-3">9.3 Búsqueda en el laberinto: DFS y BFS</h3>
+  <div class="dos-col">
+<pre class="pseudo"><span class="kw">ALGORITMO</span> DFS(lab, origen, destino)
+  pila ← vacía; visitado ← falso
+  pila.apilar(origen)
+  visitado[origen] ← verdadero
+  <span class="kw">MIENTRAS NO</span> pila.estaVacia()
+    actual ← pila.verCima()
+    <span class="kw">SI</span> actual = destino <span class="kw">ENTONCES SALIR</span>
+    sig ← primer vecino libre y no
+          visitado (↑ → ↓ ←)
+    <span class="kw">SI</span> sig ≠ nulo <span class="kw">ENTONCES</span>
+      visitado[sig] ← verdadero
+      pila.apilar(sig)          <span class="cm">// avanzar</span>
+    <span class="kw">SINO</span>
+      pila.desapilar()          <span class="cm">// retroceder</span>
+  <span class="cm">// camino: desapilar todo e insertar</span>
+  <span class="cm">// cada casilla al INICIO de la lista</span></pre>
+<pre class="pseudo"><span class="kw">ALGORITMO</span> BFS(lab, origen, destino)
+  cola ← vacía; visitado ← falso
+  padre ← nulo
+  cola.encolar(origen)
+  visitado[origen] ← verdadero
+  <span class="kw">MIENTRAS NO</span> cola.estaVacia()
+    actual ← cola.desencolar()
+    <span class="kw">SI</span> actual = destino <span class="kw">ENTONCES SALIR</span>
+    <span class="kw">PARA CADA</span> vecino libre y no visitado
+      <span class="cm">// se marca al encolar</span>
+      visitado[vecino] ← verdadero
+      padre[vecino] ← actual
+      cola.encolar(vecino)
+  <span class="cm">// camino: desde el destino seguir</span>
+  <span class="cm">// padre[] e insertar al INICIO</span>
+  paso ← destino
+  <span class="kw">MIENTRAS</span> paso ≠ nulo
+    camino.agregarInicio(paso)
+    paso ← padre[paso]</pre>
+  </div>
+  <p>Dos decisiones de implementación evitan errores frecuentes: BFS marca una casilla como visitada <b>al encolarla</b> (no al sacarla), para que nunca entre dos veces a la cola; y ambos algoritmos arman el camino con <code>agregarInicio</code> de la lista doble, de modo que queda en orden entrada → salida sin invertirlo.</p>
+  <p><b>Prueba de escritorio.</b> Se usa el laberinto de ejemplo de las pruebas automáticas: 7 × 7, con 18 casillas libres, entrada en (1,1), salida en (5,1) y dos caminos posibles, uno corto por la izquierda (8 pasos) y otro largo por la derecha (12 pasos). La figura 10 muestra el número de orden en que cada algoritmo visitó cada casilla y el camino que devolvió. Las tablas 8 y 9 son la traza real de las estructuras, obtenida ejecutando las clases del proyecto.</p>
+  <figure>
+    <img class="sin-borde" src="ejemplo-7x7.svg" style="width: 15.6cm" alt="Laberinto de ejemplo">
+    <figcaption><b>Figura 10.</b> Laberinto de ejemplo (7 × 7). Los números indican el orden de visita; la línea, el camino encontrado. DFS sigue el orden ↑ → ↓ ← y se va por la derecha (12 pasos); BFS avanza por capas y encuentra el camino más corto por la izquierda (8 pasos).</figcaption>
+  </figure>
+
+  <div class="dos-col">
+    <div>
+      <p class="tabla-titulo"><b>Tabla 8.</b> Traza de DFS con Pila</p>
+      <table class="pequeno">
+        <thead><tr><th class="c">It.</th><th>Cima</th><th>Acción</th><th class="c">Tam.</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>(1,1)</td><td>apilar (1,2)</td><td class="c">2</td></tr>
+          <tr><td class="c">2</td><td>(1,2)</td><td>apilar (1,3)</td><td class="c">3</td></tr>
+          <tr><td class="c">3</td><td>(1,3)</td><td>apilar (1,4)</td><td class="c">4</td></tr>
+          <tr><td class="c">4</td><td>(1,4)</td><td>apilar (1,5)</td><td class="c">5</td></tr>
+          <tr><td class="c">5</td><td>(1,5)</td><td>apilar (2,5)</td><td class="c">6</td></tr>
+          <tr><td class="c">6</td><td>(2,5)</td><td>apilar (3,5)</td><td class="c">7</td></tr>
+          <tr><td class="c">7</td><td>(3,5)</td><td>apilar (4,5)</td><td class="c">8</td></tr>
+          <tr><td class="c">8</td><td>(4,5)</td><td>apilar (5,5)</td><td class="c">9</td></tr>
+          <tr><td class="c">9</td><td>(5,5)</td><td>apilar (5,4)</td><td class="c">10</td></tr>
+          <tr><td class="c">10</td><td>(5,4)</td><td>apilar (5,3)</td><td class="c">11</td></tr>
+          <tr><td class="c">11</td><td>(5,3)</td><td>apilar (4,3) ↑</td><td class="c">12</td></tr>
+          <tr><td class="c">12</td><td>(4,3)</td><td>apilar (3,3)</td><td class="c">13</td></tr>
+          <tr><td class="c">13</td><td>(3,3)</td><td>apilar (3,2)</td><td class="c">14</td></tr>
+          <tr><td class="c">14</td><td>(3,2)</td><td>apilar (3,1)</td><td class="c">15</td></tr>
+          <tr><td class="c">15</td><td>(3,1)</td><td>apilar (2,1)</td><td class="c"><b>16</b></td></tr>
+          <tr><td class="c">16</td><td>(2,1)</td><td>desapilar: sin salida</td><td class="c">15</td></tr>
+          <tr><td class="c">17</td><td>(3,1)</td><td>desapilar</td><td class="c">14</td></tr>
+          <tr><td class="c">18</td><td>(3,2)</td><td>desapilar</td><td class="c">13</td></tr>
+          <tr><td class="c">19</td><td>(3,3)</td><td>desapilar</td><td class="c">12</td></tr>
+          <tr><td class="c">20</td><td>(4,3)</td><td>desapilar</td><td class="c">11</td></tr>
+          <tr><td class="c">21</td><td>(5,3)</td><td>apilar (5,2) ←</td><td class="c">12</td></tr>
+          <tr><td class="c">22</td><td>(5,2)</td><td>apilar (5,1)</td><td class="c">13</td></tr>
+          <tr><td class="c">23</td><td>(5,1)</td><td><b>es la salida</b></td><td class="c">13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="tabla-titulo"><b>Tabla 9.</b> Traza de BFS con Cola</p>
+      <table class="pequeno">
+        <thead><tr><th class="c">It.</th><th>Sale</th><th>Encola</th><th>Cola después (frente →)</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>(1,1)</td><td>(1,2) (2,1)</td><td>(1,2) (2,1)</td></tr>
+          <tr><td class="c">2</td><td>(1,2)</td><td>(1,3)</td><td>(2,1) (1,3)</td></tr>
+          <tr><td class="c">3</td><td>(2,1)</td><td>(3,1)</td><td>(1,3) (3,1)</td></tr>
+          <tr><td class="c">4</td><td>(1,3)</td><td>(1,4)</td><td>(3,1) (1,4)</td></tr>
+          <tr><td class="c">5</td><td>(3,1)</td><td>(3,2)</td><td>(1,4) (3,2)</td></tr>
+          <tr><td class="c">6</td><td>(1,4)</td><td>(1,5)</td><td>(3,2) (1,5)</td></tr>
+          <tr><td class="c">7</td><td>(3,2)</td><td>(3,3)</td><td>(1,5) (3,3)</td></tr>
+          <tr><td class="c">8</td><td>(1,5)</td><td>(2,5)</td><td>(3,3) (2,5)</td></tr>
+          <tr><td class="c">9</td><td>(3,3)</td><td>(4,3)</td><td>(2,5) (4,3)</td></tr>
+          <tr><td class="c">10</td><td>(2,5)</td><td>(3,5)</td><td>(4,3) (3,5)</td></tr>
+          <tr><td class="c">11</td><td>(4,3)</td><td>(5,3)</td><td>(3,5) (5,3)</td></tr>
+          <tr><td class="c">12</td><td>(3,5)</td><td>(4,5)</td><td>(5,3) (4,5)</td></tr>
+          <tr><td class="c">13</td><td>(5,3)</td><td>(5,4) (5,2)</td><td>(4,5) (5,4) (5,2)</td></tr>
+          <tr><td class="c">14</td><td>(4,5)</td><td>(5,5)</td><td>(5,4) (5,2) (5,5)</td></tr>
+          <tr><td class="c">15</td><td>(5,4)</td><td>—</td><td>(5,2) (5,5)</td></tr>
+          <tr><td class="c">16</td><td>(5,2)</td><td>(5,1)</td><td>(5,5) (5,1)</td></tr>
+          <tr><td class="c">17</td><td>(5,5)</td><td>—</td><td>(5,1)</td></tr>
+          <tr><td class="c">18</td><td>(5,1)</td><td colspan="2"><b>es la salida</b></td></tr>
+        </tbody>
+      </table>
+      <p class="pequeno"><b>Reconstrucción con <code>padre[]</code>:</b> (5,1) ← (5,2) ← (5,3) ← (4,3) ← (3,3) ← (3,2) ← (3,1) ← (2,1) ← (1,1). Son 9 casillas, es decir, <b>8 pasos</b>.</p>
+      <p class="pequeno"><b>Resultado:</b> los dos algoritmos visitaron las 18 casillas, pero DFS devolvió 12 pasos con un pico de 16 elementos en la pila, y BFS devolvió 8 pasos con un pico de solo 3 en la cola.</p>
+    </div>
+  </div>
+
+  <h3 id="s9-4">9.4 Otros algoritmos del juego</h3>
+  <ul>
+    <li><b>Mezcla de Fisher-Yates</b> (Durstenfeld, 1964): el generador baraja las 4 direcciones en cada celda para que cada laberinto sea distinto. Recorre el arreglo de atrás hacia adelante e intercambia cada posición con una aleatoria anterior o igual: O(n), y todas las permutaciones son igual de probables.</li>
+    <li><b>Apertura de paredes extra:</b> después de excavar, se abren al azar paredes internas que separan dos celdas, en una cantidad igual al 6&nbsp;%, 8&nbsp;% o 10&nbsp;% del número de celdas, según el nivel. Así aparecen ciclos y existen varios caminos, que es lo que permite ver que BFS encuentra el más corto y DFS no.</li>
+    <li><b>Retroceder hasta la bifurcación (B):</b> desapila posiciones hasta llegar a una casilla con 3 o más salidas libres. Es el <i>backtracking</i> de DFS, pero hecho por el jugador. Cuesta O(k), donde <i>k</i> es la cantidad de pasos que retrocede.</li>
+    <li><b>Pista (H):</b> ejecuta BFS desde la posición actual del jugador y resalta las primeras 5 casillas del camino. Cuesta O(V).</li>
+    <li><b>Cálculo del puntaje</b> (sección 6.3): O(1), una vez que BFS calculó el camino más corto.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 10. COMPLEJIDAD -->
+<section class="capitulo continuo" id="s10">
+  <h2><span class="num">10.</span>Análisis de complejidad algorítmica</h2>
+  <p><b>Notación usada:</b> <i>V</i> = casillas libres del laberinto (vértices); <i>E</i> = conexiones entre casillas libres vecinas (aristas); <i>F × C</i> = tamaño de la matriz; <i>n</i> = puntajes registrados; <i>h</i> = altura del BST; <i>k</i> = tamaño de un resultado parcial. En una cuadrícula cada casilla tiene a lo sumo 4 vecinas, por lo que E ≤ 2V y <b>O(V + E) = O(V)</b>. Además, V y F × C son del mismo orden, porque las casillas libres son aproximadamente la mitad de la matriz.</p>
+
+  <p class="tabla-titulo"><b>Tabla 10.</b> Resumen de complejidad por algoritmo y operación</p>
+  <table>
+    <thead><tr><th>Algoritmo / operación</th><th>Tiempo</th><th>Espacio extra</th><th>Justificación</th></tr></thead>
+    <tbody>
+      <tr><td>Generar laberinto (<code>excavar</code>, recursivo)</td><td>O(V)</td><td>O(V)</td><td>Cada celda se excava una vez y revisa 4 direcciones; la recursión puede tener hasta C ≈ V/2 niveles.</td></tr>
+      <tr><td>Mezcla de Fisher-Yates</td><td>O(1) por celda</td><td>O(1)</td><td>Siempre baraja 4 direcciones.</td></tr>
+      <tr><td>DFS iterativo con Pila</td><td>O(V + E) = O(V)</td><td>O(V)</td><td>Cada casilla se apila y se desapila una vez; cada vez que vuelve a la cima revisa a lo sumo 4 vecinas. La pila, la matriz <code>visitado</code> y la lista de visita miden O(V).</td></tr>
+      <tr><td>DFS recursivo</td><td>O(V)</td><td>O(V)</td><td>Igual que el iterativo; la pila de llamadas puede tener V marcos.</td></tr>
+      <tr><td>BFS con Cola (incluye reconstruir el camino)</td><td>O(V)</td><td>O(V)</td><td>Cada casilla entra y sale de la cola una vez; las matrices <code>visitado</code> y <code>padre</code> ocupan O(F·C) = O(V). Reconstruir el camino es O(longitud) ≤ O(V).</td></tr>
+      <tr><td>Pista (BFS desde el jugador)</td><td>O(V)</td><td>O(V)</td><td>Es un BFS completo.</td></tr>
+      <tr><td>Mover / deshacer (Pila + Lista + matriz)</td><td>O(1)</td><td>O(1) por movimiento</td><td><code>esCamino</code>, <code>apilar</code>, <code>desapilar</code> y <code>agregarFinal</code> son O(1).</td></tr>
+      <tr><td>Retroceder hasta la bifurcación</td><td>O(k)</td><td>O(1)</td><td><i>k</i> desapilados, cada uno O(1).</td></tr>
+      <tr><td>Repetición (avanzar / retroceder)</td><td>O(1) por paso</td><td>O(1)</td><td><code>getSiguiente</code> y <code>getAnterior</code> de la lista doble.</td></tr>
+      <tr><td><b>MergeSort</b> (ranking completo)</td><td><b>O(n log n)</b> en todos los casos</td><td>O(n)</td><td>log₂ n niveles de recursión; en cada nivel se mezclan n elementos. Arreglo auxiliar de n y pila de llamadas de O(log n).</td></tr>
+      <tr><td>Burbuja (solo pruebas)</td><td>O(n²); mejor caso O(n)</td><td>O(1)</td><td>Dos bucles anidados; si una pasada no intercambia nada, termina.</td></tr>
+      <tr><td>BST: <code>insertar</code>, <code>contiene</code></td><td>O(h): O(log n) promedio, O(n) peor</td><td>O(h)</td><td>Un nodo por nivel; la pila de llamadas mide h.</td></tr>
+      <tr><td>BST: Top 5 (<code>obtenerMayores</code>)</td><td>O(h + 5)</td><td>O(h)</td><td>Baja por la derecha hasta el máximo y se detiene al juntar 5.</td></tr>
+      <tr><td>BST: posición (<code>contarMayores</code>)</td><td>O(h + k), k = puntajes mayores</td><td>O(h)</td><td>Visita los nodos mayores y poda los subárboles izquierdos que no lo son.</td></tr>
+      <tr><td>BST: <code>altura</code>, <code>inorden</code></td><td>O(n)</td><td>O(h)</td><td>Visitan todos los nodos.</td></tr>
+      <tr><td>HashMap: <code>get</code>, <code>put</code>, <code>containsKey</code></td><td>O(1) promedio, O(n) peor</td><td>O(1)</td><td>Función hash + cubeta; el peor caso ocurre si todas las claves colisionan.</td></tr>
+      <tr><td>Registrar un puntaje</td><td>O(h): O(log n) promedio</td><td>O(1)</td><td>Lista O(1) + BST O(h) + HashMap O(1) + escribir una línea al final del archivo O(1).</td></tr>
+      <tr><td>Cargar el archivo al iniciar</td><td>O(n·h): O(n log n) promedio, O(n²) peor</td><td>O(n)</td><td>n líneas, cada una se registra en las tres estructuras.</td></tr>
+      <tr><td>Abrir el ranking (lista → arreglo → filtro → MergeSort)</td><td>O(n log n)</td><td>O(n)</td><td>Copiar y filtrar O(n), ordenar O(n log n).</td></tr>
+      <tr><td>Buscar jugador sin HashMap (recorrer la lista)</td><td>O(n)</td><td>O(1)</td><td>Alternativa descartada; se midió para comparar.</td></tr>
+      <tr><td>Dibujar el laberinto</td><td>O(F·C)</td><td>O(1)</td><td>Se pinta cada casilla de la matriz.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.1 Justificación de los casos principales</h3>
+  <h4>DFS y BFS: O(V + E)</h4>
+  <p>Gracias a la matriz <code>visitado</code>, cada casilla libre entra a la estructura (pila o cola) a lo sumo una vez. Cuando una casilla se procesa, se revisan sus 4 vecinas, y cada arista se mira desde sus dos extremos, es decir, 2E veces en total. El costo es O(V + 2E) = O(V + E), y como E ≤ 2V, queda <b>O(V)</b>. En el peor caso, la estructura puede contener O(V) casillas: la pila, si la ruta actual recorre casi todo el laberinto; la cola, si la frontera es muy ancha. En el DFS iterativo, una casilla vuelve a la cima cada vez que se desapila uno de sus hijos y entonces se revisan otra vez sus direcciones; eso suma como máximo 4 revisiones por arista y no cambia el orden O(V).</p>
+  <h4>MergeSort: T(n) = 2T(n/2) + O(n)</h4>
+  <p>Cada llamada resuelve dos mitades y luego mezcla en O(n). Al desarrollar la recurrencia aparecen log₂ n niveles y cada nivel mezcla en total n elementos, así que T(n) = O(n log n). Como la división siempre es por la mitad, sin depender de los datos, este costo es el mismo en el mejor, el promedio y el peor caso. En espacio, el arreglo auxiliar se reserva <b>una sola vez</b> (O(n)) y se reutiliza en todas las mezclas; la pila de llamadas agrega O(log n).</p>
+  <h4>BST: O(h)</h4>
+  <p>Insertar y buscar recorren un solo camino desde la raíz hasta una hoja, con O(1) de trabajo por nivel. Si los puntajes llegan en orden aleatorio, h es O(log n); si llegan ordenados, cada nuevo nodo cuelga del anterior y h = n. La sección 13.5 mide ambos casos.</p>
+  <h4>HashMap: O(1) en promedio</h4>
+  <p>Calcular el hash de un nombre corto y elegir la cubeta es O(1). Si la tabla mantiene un factor de carga bajo (Java la agranda al superar 0.75), cada cubeta tiene pocos elementos y la búsqueda dentro de ella también es O(1) en promedio. El peor caso, con todas las claves en la misma cubeta, es O(n) en la definición clásica; Java lo reduce a O(log n) al convertir las cubetas largas en árboles.</p>
+  <div class="nota"><b>Conclusión del análisis.</b> Ninguna operación que el jugador realiza durante la partida cuesta más que O(V), y los movimientos son O(1). Las operaciones que dependen de la cantidad de partidas registradas (n) son, como máximo, O(n log n). Por eso el juego responde de inmediato incluso en el nivel Difícil y con miles de puntajes guardados. Los experimentos de la sección 13 verifican estas cotas con mediciones reales.</div>
+</section>
+
+<!-- ============================================================ 11. INTERFAZ -->
+<section class="capitulo continuo" id="s11">
+  <h2><span class="num">11.</span>Interfaz de usuario</h2>
+  <h3>11.1 Descripción de la interfaz</h3>
+  <p>La interfaz se construyó con <b>Java Swing</b> (paquete <code>javax.swing</code>), con el aspecto multiplataforma de Java y una paleta de colores propia definida en la clase <code>Tema</code>. La ventana principal usa <code>BorderLayout</code> y tiene cinco zonas:</p>
+  <p class="tabla-titulo"><b>Tabla 11.</b> Zonas de la ventana principal</p>
+  <table>
+    <thead><tr><th>Zona</th><th>Clase</th><th>Contenido</th></tr></thead>
+    <tbody>
+      <tr><td>Encabezado (arriba)</td><td><code>VentanaPrincipal</code></td><td>Título, estructuras usadas e indicadores: jugador, dificultad, tiempo, movimientos, pistas restantes y botón de ayuda (F1).</td></tr>
+      <tr><td>Panel izquierdo</td><td><code>PanelInformacion</code></td><td><b>Top 5</b> (BST), botón «Ver ranking completo», <b>Estructuras en vivo</b> (tamaño y cima de la pila, nodos de la lista, pico de la pila o la cola, casillas visitadas, nodos y altura del BST, claves del HashMap, partidas del historial) y <b>Repetición</b> («, Reproducir, »).</td></tr>
+      <tr><td>Centro</td><td><code>PanelLaberinto</code></td><td>Dibujo del laberinto con <code>Graphics2D</code>, escalado al tamaño de la ventana: paredes, entrada, salida, ficha del jugador, rastro, pistas y la exploración animada de cada algoritmo.</td></tr>
+      <tr><td>Panel derecho</td><td><code>PanelControl</code></td><td><b>Nueva partida</b> (nombre, dificultad, botón), <b>Ayudas</b> (deshacer, retroceder, pista) y <b>Resolver con algoritmos</b> (DFS · Pila, DFS · Recursivo, BFS · Cola, velocidad, Comparar, Limpiar).</td></tr>
+      <tr><td>Barra inferior</td><td><code>VentanaPrincipal</code></td><td>Mensajes de estado (por ejemplo, el resultado de cada algoritmo) y la leyenda de colores.</td></tr>
+    </tbody>
+  </table>
+  <p>Hay además dos diálogos: <code>DialogoRanking</code> (tabla ordenable con MergeSort, filtro por dificultad y búsqueda de jugadores en el HashMap) y <code>DialogoComparacion</code> (tabla y gráfico de barras de los tres algoritmos). Cada algoritmo tiene un color fijo en toda la aplicación: naranja para DFS con pila, magenta para DFS recursivo y azul para BFS.</p>
+
+  <h3>11.2 Flujo de interacción del usuario</h3>
+  <ol>
+    <li>Al abrir el programa, el usuario ve un laberinto Medio listo y el Top 5 cargado desde el archivo.</li>
+    <li>Escribe su nombre y elige la dificultad; con <b>Nuevo laberinto (N)</b> se genera otro. Si el nombre no es válido, un mensaje explica por qué y no se inicia la partida.</li>
+    <li>Juega con las flechas o W A S D. El tiempo, los movimientos y las estructuras se actualizan en cada paso.</li>
+    <li>Si se equivoca, deshace con <b>Z</b> o retrocede hasta la última bifurcación con <b>B</b>. Si se pierde, pide una pista con <b>H</b>.</li>
+    <li>En cualquier momento puede pulsar <b>DFS · Pila</b>, <b>DFS · Recursivo</b> o <b>BFS · Cola</b> para ver la exploración animada desde su posición (la partida queda asistida), regular la velocidad, pulsar <b>Comparar</b> para ver las estadísticas de los tres algoritmos desde la entrada o <b>Limpiar</b> para borrar los dibujos.</li>
+    <li>Al llegar a la <b>S</b>, un diálogo muestra el resultado, el puntaje y la posición en el ranking; el Top 5 se actualiza.</li>
+    <li>Con <b>Reproducir</b> ve su recorrido completo y con « y » avanza o retrocede paso a paso.</li>
+    <li>Con <b>Ver ranking completo</b> ordena por cualquiera de los 6 criterios, filtra por dificultad y busca jugadores.</li>
+  </ol>
+  <p>El diagrama de flujo de la figura 7 muestra este mismo recorrido con sus decisiones.</p>
+
+  <h3>11.3 Usabilidad y retroalimentación</h3>
+  <ul>
+    <li>Las acciones de juego tienen atajos de teclado (flechas o W A S D, Z, B, H y N), y la tecla F1 abre una ayuda con las reglas y todas las teclas.</li>
+    <li>Cada acción responde en la barra de estado; por ejemplo: «DFS recursivo con Pila de llamadas (recursión): visitó 261 casillas, camino de 206 pasos…».</li>
+    <li>Cuando una acción no se puede realizar, la barra de estado explica por qué; por ejemplo: «Ya usaste las 3 pistas de esta partida».</li>
+    <li>Los colores son los mismos en el laberinto, los botones, la leyenda, la comparación y el gráfico de barras.</li>
+    <li>El laberinto se escala al tamaño de la ventana y los paneles laterales se desplazan si la pantalla es pequeña.</li>
+  </ul>
+</section>
+
+  <h3>11.4 Capturas de pantalla</h3>
+  <p>Todas las capturas son del juego en funcionamiento, a 1920 × 1020 píxeles.</p>
+  <figure><img src="../capturas/01-jugando.png" style="width:15.8cm" alt="Jugando"><figcaption><b>Figura 11.</b> Partida en el nivel Medio. La ficha naranja dejó un rastro amarillo; «Estructuras en vivo» muestra la pila de deshacer con 43 elementos (cima en (5, 15)) y la lista doble con 44 nodos.</figcaption></figure>
+  <figure><img src="../capturas/02-pista.png" style="width:15.8cm" alt="Pista"><figcaption><b>Figura 12.</b> Pista (H): BFS calcula el camino más corto desde la posición del jugador y marca en verde las próximas 5 casillas. Quedan 2 pistas.</figcaption></figure>
+  <figure><img src="../capturas/03-dfs-pila.png" style="width:15.8cm" alt="DFS con pila"><figcaption><b>Figura 13.</b> DFS con Pila desde la posición del jugador: visitó 105 de las 448 casillas y su camino mide 75 pasos; la pila llegó a tener 76 elementos. DFS se mete hasta el fondo de cada pasillo antes de retroceder.</figcaption></figure>
+  <figure><img src="../capturas/04-bfs-cola.png" style="width:15.8cm" alt="BFS con cola"><figcaption><b>Figura 14.</b> BFS con Cola desde la misma posición: avanza en ondas, visitó 390 de las 448 casillas y encontró un camino de 53 pasos, frente a los 75 de DFS. La cola nunca tuvo más de 18 elementos.</figcaption></figure>
+  <figure><img src="../capturas/10-dificil-dfs-recursivo.png" style="width:15.8cm" alt="DFS recursivo"><figcaption><b>Figura 15.</b> DFS recursivo en el nivel Difícil (35 × 53): visitó 261 de 927 casillas, camino de 206 pasos, profundidad máxima de la recursión 209, en 0.214 ms.</figcaption></figure>
+  <figure><img src="../capturas/09-dificil-bfs.png" style="width:15.8cm" alt="BFS en difícil"><figcaption><b>Figura 16.</b> BFS en el nivel Difícil: tuvo que visitar 922 de las 927 casillas para garantizar el camino más corto (98 pasos), pero la cola nunca tuvo más de 22 elementos.</figcaption></figure>
+  <figure><img src="../capturas/06-ranking.png" style="width:13.5cm" alt="Ranking"><figcaption><b>Figura 17.</b> Ranking completo: MergeSort ordenó los registros por el criterio elegido; abajo se puede buscar a un jugador en el HashMap. La línea inferior muestra el tiempo del ordenamiento, el tamaño y la altura del BST y las claves del HashMap.</figcaption></figure>
+  <figure><img src="../capturas/07-victoria.png" style="width:15.8cm" alt="Victoria"><figcaption><b>Figura 18.</b> Victoria: 80 movimientos, igual que el camino más corto calculado con BFS (eficiencia 100&nbsp;%), 16 segundos, 1968 puntos y posición 4 de 10, calculada con <code>contarMayores</code> en el BST.</figcaption></figure>
+  <figure><img src="../capturas/08-repeticion.png" style="width:15.8cm" alt="Repetición"><figcaption><b>Figura 19.</b> Repetición: el punto morado recorre la lista doble del recorrido con <code>getSiguiente()</code>; el botón « retrocede con <code>getAnterior()</code>.</figcaption></figure>
+
+<!-- ============================================================ 12. TECNOLOGÍAS -->
+<section class="capitulo continuo" id="s12">
+  <h2><span class="num">12.</span>Tecnologías y herramientas</h2>
+  <p class="tabla-titulo"><b>Tabla 12.</b> Tecnologías y herramientas utilizadas</p>
+  <table>
+    <thead><tr><th>Categoría</th><th>Herramienta</th><th>Uso en el proyecto</th></tr></thead>
+    <tbody>
+      <tr><td>Lenguaje</td><td>Java SE 17</td><td>Todo el código. Se compiló con el JDK 27 usando <code>--release 17</code>, para que funcione en cualquier computadora con Java 17 o superior.</td></tr>
+      <tr><td>Interfaz gráfica</td><td>Java Swing y AWT</td><td>Ventana, paneles, diálogos, tablas (<code>JTable</code>), temporizadores (<code>javax.swing.Timer</code>) y dibujo con <code>Graphics2D</code>.</td></tr>
+      <tr><td>Librerías</td><td>Solo la API estándar de Java</td><td><code>java.util.HashMap</code> y <code>java.util.Random</code>; <code>java.io</code> y <code>java.nio.charset</code> para el archivo CSV en UTF-8. <b>No se usó ninguna librería externa.</b></td></tr>
+      <tr><td>IDE</td><td>Visual Studio Code con <i>Extension Pack for Java</i></td><td>Edición, compilación y depuración. El archivo <code>.vscode/settings.json</code> declara <code>src</code> y <code>test</code> como carpetas de código.</td></tr>
+      <tr><td>Control de versiones</td><td>Git y GitHub</td><td>Historial de cambios con commits descriptivos y repositorio público para la entrega (Anexo A).</td></tr>
+      <tr><td>Compilación y distribución</td><td><code>javac</code>, <code>jar</code> y scripts <code>.bat</code></td><td><code>compilar.bat</code>, <code>ejecutar.bat</code>, <code>pruebas.bat</code>, <code>experimentos.bat</code> y <code>empaquetar.bat</code>, que genera el ejecutable <code>dist/LaberintoInteligente.jar</code>.</td></tr>
+      <tr><td>Pruebas</td><td>Programa de pruebas propio</td><td><code>PruebasLaberinto</code> (131 verificaciones) y <code>ExperimentoAlgoritmos</code> (mediciones). Se prefirió no usar JUnit para no agregar dependencias externas.</td></tr>
+      <tr><td>Diagramas</td><td>SVG</td><td>Diagramas UML, de arquitectura, de flujo y de secuencia, en formato vectorial (SVG) y en imagen (PNG).</td></tr>
+      <tr><td>Sistema operativo</td><td>Windows 11</td><td>Desarrollo y pruebas. El código es multiplataforma.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 13. RESULTADOS -->
+<section class="capitulo continuo" id="s13">
+  <h2><span class="num">13.</span>Resultados y discusión</h2>
+
+  <h3 id="s13-1">13.1 Funcionamiento final del sistema</h3>
+  <p>El juego funciona completo: genera laberintos en los tres niveles, permite jugar, deshacer, retroceder y pedir pistas, resuelve con los tres algoritmos con animación, compara, repite la partida y mantiene un ranking persistente. La tabla 13 relaciona cada criterio de evaluación del lineamiento con lo implementado.</p>
+  <p class="tabla-titulo"><b>Tabla 13.</b> Cumplimiento de los criterios de evaluación</p>
+  <table>
+    <thead><tr><th style="width:22%">Criterio (puntaje)</th><th>Cómo se cumple</th><th style="width:18%">Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>Requisitos funcionales (10)</td><td>Juego en Java con interfaz; todas las funciones de la propuesta: laberintos aleatorios, 3 niveles, cronómetro, registro de puntuaciones y visualización del camino encontrado por el algoritmo.</td><td>Secciones 6 y 11; figuras 11 a 19</td></tr>
+      <tr><td>Estructuras de datos, mín. 3 (20)</td><td>7 estructuras: matriz, pila, cola, lista doble, BST, tabla hash y grafo implícito; 4 de ellas implementadas desde cero y genéricas.</td><td>Sección 8; figura 3</td></tr>
+      <tr><td>Algoritmos de ordenamiento (12)</td><td>MergeSort recursivo y estable con 6 criterios; Burbuja para comparar; medición de ambos.</td><td>Secciones 9.1 y 13.4</td></tr>
+      <tr><td>Recursividad (8)</td><td>4 usos reales: generador (<i>backtracking</i>), DFS recursivo, MergeSort y 6 métodos del BST, con casos base documentados.</td><td>Sección 9.2; tabla 7</td></tr>
+      <tr><td>Calidad del código (12)</td><td>Paquetes por responsabilidad, encapsulamiento, genéricos, enumeraciones, excepción propia, comentarios de documentación en todas las clases con la complejidad de los métodos principales, sin código duplicado entre algoritmos (Strategy).</td><td>Sección 7.2; repositorio</td></tr>
+      <tr><td>Interfaz de usuario (8)</td><td>Swing con 5 zonas, 2 diálogos, animaciones, atajos de teclado, panel de estructuras en vivo y colores consistentes.</td><td>Sección 11</td></tr>
+      <tr><td>Pruebas y manejo de errores (7)</td><td>131 pruebas automáticas aprobadas; 4 experimentos; manejo de errores de entrada, archivo, recursión y excepciones no previstas.</td><td>Sección 13.2</td></tr>
+      <tr><td>Diseño y arquitectura (6)</td><td>MVC + Strategy; 8 paquetes sin dependencias circulares; 8 diagramas.</td><td>Sección 7; figuras 1 a 8</td></tr>
+      <tr><td>Documentación, repositorio e informe (17)</td><td>README con descripción, dependencias, compilación, ejecución y ejemplos; repositorio con commits claros; este informe; guion de exposición.</td><td>Anexo A</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s13-2">13.2 Pruebas automáticas y manejo de errores</h3>
+  <p><code>pruebas.bat</code> ejecuta la clase <code>PruebasLaberinto</code>, que verifica el comportamiento de cada componente sin abrir la interfaz. El resultado final es <b>«131 pruebas aprobadas, 0 fallidas»</b>.</p>
+  <p class="tabla-titulo"><b>Tabla 14.</b> Pruebas automáticas por grupo</p>
+  <table>
+    <thead><tr><th>Grupo</th><th class="n">Pruebas</th><th>Qué se verifica (ejemplos)</th></tr></thead>
+    <tbody>
+      <tr><td>Pila (LIFO)</td><td class="n">8</td><td>Pila vacía al crearla, orden LIFO, cima, tamaño, excepción al desapilar una pila vacía.</td></tr>
+      <tr><td>Cola (FIFO)</td><td class="n">8</td><td>Orden FIFO, frente, que se pueda volver a encolar después de vaciarla (<code>fin</code> bien reiniciado), excepción al desencolar una cola vacía.</td></tr>
+      <tr><td>Lista doblemente enlazada</td><td class="n">12</td><td>Recorridos inicio → fin y fin → inicio, insertar y eliminar en ambos extremos, <code>obtener(i)</code> desde el extremo más cercano, índice fuera de rango, vaciar.</td></tr>
+      <tr><td>Árbol binario de búsqueda</td><td class="n">10</td><td>Inorden ordenado, altura, contiene, máximo, mínimo, Top N, <code>contarMayores</code>, empates, árbol degenerado, dato nulo.</td></tr>
+      <tr><td>Laberinto (matriz)</td><td class="n">7</td><td>Tamaño, entrada y salida, paredes y bordes, 18 casillas libres, bifurcación con 3 salidas, lectura y escritura como texto.</td></tr>
+      <tr><td>Generador (<i>backtracking</i> recursivo)</td><td class="n">16</td><td>En cada nivel: matriz de 2·celdas + 1, laberinto perfecto (2C − 1 libres), borde cerrado, camino de E a S, ciclos al abrir paredes; semilla reproducible.</td></tr>
+      <tr><td>DFS y BFS en el laberinto de ejemplo</td><td class="n">13</td><td>BFS = 8 pasos, DFS = 12, picos 16 y 3, DFS recursivo = iterativo (mismo camino y mismo orden), reconstrucción con <code>padre</code>, salida encerrada, origen en una pared.</td></tr>
+      <tr><td>DFS y BFS en 90 laberintos aleatorios</td><td class="n">4</td><td>BFS nunca da un camino más largo que DFS; DFS recursivo = iterativo; caminos válidos de E a S; en laberintos perfectos ambos coinciden.</td></tr>
+      <tr><td>Ordenamiento (MergeSort)</td><td class="n">10</td><td>Los 6 criterios con 200 puntajes, estabilidad en empates, mismo resultado que Burbuja, arreglo vacío, arreglo nulo.</td></tr>
+      <tr><td>Partida (pila deshacer + lista de recorrido)</td><td class="n">21</td><td>Paredes, reloj, mover, apilar, deshacer, lista de pasos en ambos sentidos, retroceder hasta la bifurcación, fin de la partida, puntaje de una jugada perfecta, eficiencia, máximo 3 pistas.</td></tr>
+      <tr><td>Ranking: ListaDoble + ArbolBST + HashMap + archivo</td><td class="n">12</td><td>Registrar, historial, HashMap sin distinguir mayúsculas, jugador inexistente, Top 2 desde el BST, posición, filtro y orden, recarga del archivo, líneas dañadas, dificultad desconocida.</td></tr>
+      <tr><td>Manejo de errores y validaciones</td><td class="n">10</td><td>Nombres vacíos, demasiado largos o con caracteres no permitidos; dimensiones pares; laberinto sin salida; tamaños menores a 2 × 2; puntajes negativos.</td></tr>
+      <tr><td><b>Total</b></td><td class="n"><b>131</b></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="tabla-titulo"><b>Tabla 15.</b> Manejo de errores</p>
+  <table>
+    <thead><tr><th>Situación</th><th>Cómo se maneja</th></tr></thead>
+    <tbody>
+      <tr><td>Nombre vacío, demasiado largo o con caracteres no permitidos</td><td><code>Jugador.validarNombre</code> lanza <code>IllegalArgumentException</code> con un mensaje claro; el controlador lo muestra y no inicia la partida.</td></tr>
+      <tr><td>Archivo de puntajes inexistente</td><td>Se empieza con el ranking vacío y el archivo se crea con la primera partida ganada.</td></tr>
+      <tr><td>Líneas dañadas en el CSV (campos de más o de menos, números inválidos)</td><td>Se ignoran, se cuentan y se avisa al usuario; las líneas correctas se cargan igual.</td></tr>
+      <tr><td>Archivo bloqueado o sin permisos al guardar</td><td>Se captura <code>IOException</code>: el puntaje queda en memoria y se informa que no se pudo guardar.</td></tr>
+      <tr><td>Recursión demasiado profunda</td><td><code>ResolverDFSRecursivo</code> captura <code>StackOverflowError</code> y lo convierte en un mensaje que recomienda DFS iterativo o BFS.</td></tr>
+      <tr><td>Desapilar o desencolar una estructura vacía</td><td>Se lanza <code>EstructuraVaciaException</code> (excepción propia) en lugar de un <code>NullPointerException</code>.</td></tr>
+      <tr><td>Parámetros inválidos (nulos, fuera de rango, tamaños menores a 2 × 2)</td><td>Los constructores y métodos públicos que reciben datos los validan al inicio y lanzan <code>IllegalArgumentException</code> con un mensaje que explica el problema.</td></tr>
+      <tr><td>Cualquier excepción no prevista en la interfaz</td><td><code>ManejadorErrores</code> (manejador global de excepciones no capturadas) la registra y muestra un diálogo; el juego sigue funcionando.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s13-3">13.3 Experimento 1: DFS frente a BFS</h3>
+  <p>La clase <code>ExperimentoAlgoritmos</code> genera 200 laberintos aleatorios por nivel (semilla 2026, es decir, 600 en total) y ejecuta los tres algoritmos desde la entrada hasta la salida. La tabla 16 muestra los promedios.</p>
+  <p class="tabla-titulo"><b>Tabla 16.</b> DFS frente a BFS (promedio de 200 laberintos por nivel)</p>
+  <table style="break-inside: avoid">
+    <thead><tr><th>Nivel</th><th class="n">V</th><th class="n">Visitadas DFS</th><th class="n">Visitadas BFS</th><th class="n">Pasos DFS</th><th class="n">Pasos BFS</th><th class="n">DFS no óptimo</th><th class="n">Exceso cuando no es óptimo</th><th class="n">Pico pila DFS</th><th class="n">Pico cola BFS</th></tr></thead>
+    <tbody>
+      <tr><td>Fácil</td><td class="n">197</td><td class="n">101 (51&nbsp;%)</td><td class="n">153 (78&nbsp;%)</td><td class="n">76.7</td><td class="n">57.3</td><td class="n">76&nbsp;%</td><td class="n">+48&nbsp;%</td><td class="n">84</td><td class="n">7</td></tr>
+      <tr><td>Medio</td><td class="n">448</td><td class="n">185 (41&nbsp;%)</td><td class="n">384 (86&nbsp;%)</td><td class="n">132.1</td><td class="n">84.6</td><td class="n">95&nbsp;%</td><td class="n">+64&nbsp;%</td><td class="n">142</td><td class="n">12</td></tr>
+      <tr><td>Difícil</td><td class="n">927</td><td class="n">303 (33&nbsp;%)</td><td class="n">860 (93&nbsp;%)</td><td class="n">208.8</td><td class="n">115.1</td><td class="n">98&nbsp;%</td><td class="n">+83&nbsp;%</td><td class="n">223</td><td class="n">20</td></tr>
+    </tbody>
+  </table>
+  <p class="pequeno">«DFS no óptimo» es el porcentaje de laberintos en los que el camino de DFS fue más largo que el de BFS; «Exceso» es cuánto más largo fue, en promedio, en esos laberintos. Los tiempos promedio por laberinto fueron de 0.011 a 0.030 ms para DFS, de 0.011 a 0.020 ms para DFS recursivo y de 0.044 a 0.069 ms para BFS.</p>
+  <figure><img src="../capturas/05-comparacion.png" style="width:14cm" alt="Comparación"><figcaption><b>Figura 20.</b> Diálogo «Comparar» en un laberinto Medio: BFS visitó el 88&nbsp;% de las casillas y encontró 96 pasos; DFS visitó solo el 37&nbsp;%, pero su camino de 128 pasos es 33&nbsp;% más largo. La pila de DFS llegó a 129 elementos y la cola de BFS, a 11.</figcaption></figure>
+
+  <h4>Análisis</h4>
+  <ol>
+    <li><b>BFS es el único que garantiza el óptimo.</b> En los 600 laberintos su camino fue siempre el más corto, como predice la teoría. Por eso el juego usa BFS para las pistas y para medir la eficiencia del jugador.</li>
+    <li><b>DFS casi nunca acierta, y empeora con el tamaño.</b> Su camino fue más largo en el 76&nbsp;%, 95&nbsp;% y 98&nbsp;% de los laberintos, y en esos casos fue 48&nbsp;%, 64&nbsp;% y 83&nbsp;% más largo. Cuanto más grande es el laberinto y más paredes extra se abren (6&nbsp;%, 8&nbsp;% y 10&nbsp;%), más alternativas hay y más probable es que DFS tome una que no es la mejor.</li>
+    <li><b>DFS visita menos casillas.</b> Se compromete con una dirección y con frecuencia llega a la salida sin explorar las otras ramas: visitó entre el 33&nbsp;% y el 51&nbsp;% del laberinto. BFS, en cambio, debe procesar todas las casillas que están más cerca que la salida, y como la salida está en la esquina opuesta, eso es casi todo el laberinto (hasta el 93&nbsp;%).</li>
+    <li><b>La memoria contradice la intuición habitual.</b> Suele decirse que BFS usa más memoria porque su cola guarda toda la frontera. En estos laberintos ocurrió lo contrario: el pico de la pila de DFS (84, 142 y 223) fue <b>11 a 12 veces mayor</b> que el de la cola de BFS (7, 12 y 20). La razón es la forma de los datos: los pasillos tienen una casilla de ancho y hay pocas bifurcaciones abiertas a la vez, así que la frontera de BFS es pequeña; la pila de DFS, en cambio, guarda la ruta completa desde el origen, que serpentea por gran parte del laberinto. En un espacio abierto sin paredes la frontera de BFS crecería mucho más. La complejidad O(V) de ambos es el peor caso; el comportamiento real depende de la estructura de la entrada.</li>
+    <li><b>Los tiempos no permiten sacar conclusiones fuertes.</b> Todos están por debajo de 0.1 ms por laberinto, una escala en la que influyen el compilador JIT y la memoria caché. BFS fue el más lento porque visita más casillas y además actualiza la matriz <code>padre</code>. El DFS recursivo resultó un poco más rápido que el iterativo porque no crea un nodo por cada <code>apilar</code> y conserva en cada marco de llamada la dirección que estaba probando, mientras que el iterativo vuelve a revisar las direcciones cada vez que una casilla regresa a la cima.</li>
+  </ol>
+
+  <h3 id="s13-4">13.4 Experimento 2: MergeSort frente a Burbuja</h3>
+  <p class="tabla-titulo"><b>Tabla 17.</b> Tiempo de ordenamiento de puntajes aleatorios (mejor de 3 ejecuciones)</p>
+  <table>
+    <thead><tr><th class="n">n</th><th class="n">MergeSort (ms)</th><th class="n">Burbuja (ms)</th><th class="n">Burbuja / MergeSort</th><th class="n">MergeSort: crecimiento</th><th class="n">Burbuja: crecimiento</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1 000</td><td class="n">0.110</td><td class="n">1.163</td><td class="n">11×</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td class="n">2 000</td><td class="n">0.242</td><td class="n">5.033</td><td class="n">21×</td><td class="n">×2.2</td><td class="n">×4.3</td></tr>
+      <tr><td class="n">5 000</td><td class="n">0.728</td><td class="n">34.523</td><td class="n">47×</td><td class="n">×3.0 (n ×2.5)</td><td class="n">×6.9 (n ×2.5)</td></tr>
+      <tr><td class="n">10 000</td><td class="n">1.481</td><td class="n">296.465</td><td class="n">200×</td><td class="n">×2.0</td><td class="n">×8.6</td></tr>
+      <tr><td class="n">20 000</td><td class="n">3.358</td><td class="n">1 210.134</td><td class="n">360×</td><td class="n">×2.3</td><td class="n">×4.1</td></tr>
+    </tbody>
+  </table>
+  <p><b>Análisis.</b> Al duplicar n, un algoritmo O(n log n) debería tardar algo más del doble (≈ ×2.1) y uno O(n²), cuatro veces más. Las mediciones lo confirman: MergeSort creció ×2.0 a ×2.3 en cada duplicación y Burbuja ×4.1 a ×4.3, salvo el salto de 5 000 a 10 000 (×8.6), atribuible a que el arreglo deja de caber en la memoria caché y al compilador JIT. La consecuencia práctica es la columna de la razón: la ventaja de MergeSort <b>crece con n</b>, de 11 veces con 1 000 puntajes a 360 veces con 20 000. Con 20 000 puntajes, Burbuja tardaría más de un segundo cada vez que se abre el ranking, mientras que MergeSort tarda 3 milisegundos.</p>
+
+  <h3 id="s13-5">13.5 Experimentos 3 y 4: altura del BST y búsqueda con HashMap</h3>
+  <div class="dos-col">
+    <div>
+      <p class="tabla-titulo"><b>Tabla 18.</b> Altura del BST</p>
+      <table>
+        <thead><tr><th class="n">n</th><th class="n">log₂ n</th><th class="n">Datos aleatorios</th><th class="n">Datos ordenados</th></tr></thead>
+        <tbody>
+          <tr><td class="n">100</td><td class="n">6.6</td><td class="n">12</td><td class="n">100</td></tr>
+          <tr><td class="n">1 000</td><td class="n">10.0</td><td class="n">23</td><td class="n">1 000</td></tr>
+          <tr><td class="n">3 000</td><td class="n">11.6</td><td class="n">24</td><td class="n">3 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="tabla-titulo"><b>Tabla 19.</b> 5 000 búsquedas de jugadores</p>
+      <table>
+        <thead><tr><th class="n">Jugadores</th><th class="n">HashMap (ms)</th><th class="n">Lista doble (ms)</th><th class="n">Lista / HashMap</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 000</td><td class="n">1.102</td><td class="n">26.465</td><td class="n">24×</td></tr>
+          <tr><td class="n">5 000</td><td class="n">0.683</td><td class="n">132.378</td><td class="n">194×</td></tr>
+          <tr><td class="n">20 000</td><td class="n">0.907</td><td class="n">249.932</td><td class="n">276×</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p><b>Altura del BST.</b> Con puntajes en orden aleatorio, la altura fue de 2 a 2.3 veces log₂ n: sigue siendo logarítmica, como predice la teoría para árboles aleatorios, cuya altura esperada es del orden de 3 log₂ n (Reed, 2003). Con 3 000 puntajes, el Top 5 recorre unos 29 nodos en lugar de ordenar 3 000. Con los mismos datos ya ordenados, el árbol degenera en una lista (altura = n) y cada inserción pasa a costar O(n). En el juego los puntajes llegan en orden cronológico, que no tiene relación con los puntos, así que el caso normal es el aleatorio. Aun así, un jugador que mejore en cada partida produciría una secuencia creciente, y por eso se propone un árbol balanceado como trabajo futuro.</p>
+  <p><b>HashMap.</b> El tiempo de la tabla hash se mantuvo cerca de 1 ms para 5 000 búsquedas, sin importar si había 1 000 o 20 000 jugadores (≈ 0.2 µs por búsqueda): es O(1) en promedio. Recorrer la lista creció con n (≈ 50 µs por búsqueda con 20 000 jugadores), porque en promedio revisa la mitad de los nodos. El crecimiento de la lista entre 5 000 y 20 000 fue menor que el lineal esperado porque cada tamaño se midió una sola vez y las primeras mediciones incluyen el calentamiento del compilador JIT. Aun con ese ruido, la ventaja de la tabla hash crece con n, de 24 a 276 veces.</p>
+
+  <h3 id="s13-6">13.6 Comparación con lo esperado</h3>
+  <table>
+    <thead><tr><th style="width:38%">Se esperaba</th><th>Se obtuvo</th></tr></thead>
+    <tbody>
+      <tr><td>BFS encuentra el camino más corto y DFS no siempre.</td><td>Confirmado en 600 laberintos. DFS falló en el 76–98&nbsp;% de los casos, más de lo que se esperaba.</td></tr>
+      <tr><td>BFS usa más memoria que DFS.</td><td><b>No se cumplió</b> en estos laberintos: la pila de DFS fue 11 a 12 veces mayor. La forma de los datos importa tanto como la complejidad teórica.</td></tr>
+      <tr><td>MergeSort O(n log n) y Burbuja O(n²).</td><td>Confirmado por la forma en que crecen los tiempos (×2 frente a ×4 al duplicar n).</td></tr>
+      <tr><td>BST con altura O(log n) con datos aleatorios y O(n) con datos ordenados.</td><td>Confirmado: 24 frente a 3 000 con n = 3 000.</td></tr>
+      <tr><td>HashMap O(1) en promedio.</td><td>Confirmado: tiempo constante con 1 000 a 20 000 jugadores.</td></tr>
+      <tr><td>La versión recursiva de DFS sería más lenta que la iterativa.</td><td>Fue un poco más rápida, aunque con diferencias de centésimas de milisegundo que no son concluyentes.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s13-7">13.7 Limitaciones encontradas</h3>
+  <ul>
+    <li><b>El BST no se autobalancea.</b> Con una secuencia de puntajes crecientes degeneraría en una lista y las inserciones serían O(n).</li>
+    <li><b>La recursión depende del tamaño de la pila de Java.</b> El generador y el DFS recursivo funcionan en los tres niveles, pero un laberinto mucho más grande podría desbordar la pila de llamadas. El DFS recursivo maneja el error; para tamaños mayores habría que usar las versiones iterativas o aumentar la pila con la opción <code>-Xss</code>.</li>
+    <li><b>Mediciones de tiempo con ruido.</b> Los tiempos por debajo de 0.1 ms dependen del JIT y de la caché; por eso se promedian 200 laberintos y se interpretan las tendencias, no los valores exactos.</li>
+    <li><b>Ranking local.</b> El archivo CSV es propio de cada computadora, no se comparte en red y puede editarse a mano (las líneas dañadas se ignoran, pero un puntaje alterado con un formato válido se aceptaría).</li>
+    <li><b>Las partidas asistidas no entran al ranking.</b> Es una decisión de diseño para que el ranking sea justo, pero el jugador pierde esa partida si consulta un algoritmo.</li>
+    <li><b>La penalización por tiempo es fija</b> (2 puntos por segundo) y no se ajusta al tamaño del laberinto.</li>
+    <li><b>No se puede guardar una partida a medio jugar</b> ni jugar en una computadora sin Java instalado.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 14. CONCLUSIONES -->
+<section class="capitulo continuo" id="s14">
+  <h2><span class="num">14.</span>Conclusiones</h2>
+  <h3>¿Qué se logró?</h3>
+  <p>Se desarrolló un juego completo y funcional en Java que cumple todos los requisitos del lineamiento y los supera: usa siete estructuras de datos (cuatro implementadas desde cero), un algoritmo de ordenamiento recursivo y estable, cuatro usos reales de la recursividad, una interfaz gráfica con animaciones, una arquitectura MVC con el patrón Strategy, 131 pruebas automáticas aprobadas y cuatro experimentos que validan el análisis de complejidad. Se cumplieron los ocho objetivos específicos planteados en la sección 4.</p>
+  <h3>¿Qué se aprendió sobre estructuras de datos?</h3>
+  <ul>
+    <li><b>La estructura define el algoritmo.</b> DFS y BFS tienen casi el mismo código; cambiar la pila por una cola cambia el orden de exploración, el camino que se encuentra y la memoria que se usa.</li>
+    <li><b>La recursión es una pila escondida.</b> El DFS recursivo y el DFS con pila visitan exactamente las mismas casillas en el mismo orden, y la profundidad de la recursión coincide con el pico de la pila.</li>
+    <li><b>No existe una estructura perfecta, sino una adecuada para cada operación.</b> Por eso el ranking combina tres: la lista para el historial y la repetición, el árbol para el Top 5 y la posición, y la tabla hash para buscar jugadores.</li>
+    <li><b>Las referencias bien mantenidas son la clave de las listas enlazadas.</b> Guardar <code>fin</code> en la cola y en la lista doble es lo que convierte una inserción O(n) en O(1), y olvidar ponerlo en <code>null</code> al vaciar la estructura es un error clásico que las pruebas detectan.</li>
+  </ul>
+  <h3>Importancia de la eficiencia algorítmica</h3>
+  <p>Los experimentos muestran que la notación Big O no es un tema teórico: con 20 000 puntajes, la diferencia entre O(n²) y O(n log n) es la diferencia entre esperar más de un segundo y no notar ninguna espera, y la diferencia entre O(n) y O(1) en la búsqueda llegó a 276 veces. También muestran que Big O describe el crecimiento en el peor caso, pero no lo dice todo: la forma real de los datos (pasillos angostos, puntajes en orden aleatorio) decidió cuál algoritmo usó menos memoria y qué tan alto quedó el árbol. Elegir bien una estructura requiere conocer su complejidad y también el problema al que se aplica.</p>
+</section>
+
+<!-- ============================================================ 15. TRABAJO FUTURO -->
+<section class="capitulo continuo" id="s15">
+  <h2><span class="num">15.</span>Trabajo futuro</h2>
+  <h3>Posibles mejoras</h3>
+  <ul>
+    <li><b>Algoritmo A*</b> con una cola de prioridad (<i>heap</i>) y la distancia Manhattan como heurística: encontraría el camino más corto, como BFS, visitando muchas menos casillas. Gracias al patrón Strategy, solo requeriría una clase nueva.</li>
+    <li><b>Dijkstra con terrenos de distinto costo</b> (barro, agua) para que el camino más corto no sea el de menos pasos.</li>
+    <li>Guardar y continuar una partida a medio jugar, y un editor para dibujar laberintos propios.</li>
+    <li>Dificultad adaptable: penalización por tiempo proporcional al tamaño del laberinto.</li>
+    <li>Pruebas con JUnit e integración continua en GitHub Actions.</li>
+  </ul>
+  <h3>Nuevas estructuras a implementar</h3>
+  <ul>
+    <li><b>Árbol AVL o rojo-negro</b> para el ranking, de modo que la altura sea siempre O(log n), incluso con puntajes crecientes.</li>
+    <li><b>Tabla hash propia</b> con encadenamiento, como se vio en clase, para comparar su comportamiento (colisiones, factor de carga, redimensionamiento) con <code>HashMap</code>.</li>
+    <li><b>Montículo binario (<i>heap</i>)</b> como cola de prioridad para A* y Dijkstra.</li>
+    <li><b>Conjuntos disjuntos (<i>Union-Find</i>)</b> para generar laberintos con el algoritmo de Kruskal y comparar su forma con la del <i>backtracking</i> recursivo.</li>
+    <li><b>Grafo explícito</b> con lista de adyacencia para laberintos que no sean cuadrículas (hexagonales o circulares).</li>
+  </ul>
+  <h3>Escalabilidad del sistema</h3>
+  <ul>
+    <li>Llevar el ranking a una <b>base de datos</b> con un servicio web para compararlo entre computadoras.</li>
+    <li>Convertir la generación y el DFS a versiones iterativas para admitir laberintos de cualquier tamaño sin depender de la pila de llamadas.</li>
+    <li>Una versión <b>web</b> o con <b>JavaFX</b> que reutilice el mismo modelo, aprovechando la separación MVC.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 16. REFERENCIAS -->
+<section class="capitulo" id="s16">
+  <h2><span class="num">16.</span>Referencias bibliográficas</h2>
+  <div class="referencias">
+    <p>Buck, J. (2015). <i>Mazes for programmers: Code your own twisty little passages</i>. The Pragmatic Bookshelf.</p>
+    <p>Cormen, T. H., Leiserson, C. E., Rivest, R. L. y Stein, C. (2022). <i>Introduction to algorithms</i> (4.ª ed.). MIT Press.</p>
+    <p>Durstenfeld, R. (1964). Algorithm 235: Random permutation. <i>Communications of the ACM, 7</i>(7), 420. https://doi.org/10.1145/364520.364540</p>
+    <p>Gamma, E., Helm, R., Johnson, R. y Vlissides, J. (1994). <i>Design patterns: Elements of reusable object-oriented software</i>. Addison-Wesley.</p>
+    <p>Goodrich, M. T., Tamassia, R. y Goldwasser, M. H. (2014). <i>Data structures and algorithms in Java</i> (6.ª ed.). Wiley.</p>
+    <p>Joyanes Aguilar, L. y Zahonero Martínez, I. (2008). <i>Estructuras de datos en Java</i>. McGraw-Hill.</p>
+    <p>Knuth, D. E. (1998). <i>The art of computer programming: Vol. 3. Sorting and searching</i> (2.ª ed.). Addison-Wesley.</p>
+    <p>Krasner, G. E. y Pope, S. T. (1988). A cookbook for using the model-view-controller user interface paradigm in Smalltalk-80. <i>Journal of Object-Oriented Programming, 1</i>(3), 26–49.</p>
+    <p>Moore, E. F. (1959). The shortest path through a maze. En <i>Proceedings of the International Symposium on the Theory of Switching</i> (pp. 285–292). Harvard University Press.</p>
+    <p>Oracle. (2021a). <i>HashMap (Java SE 17 &amp; JDK 17)</i>. https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html</p>
+    <p>Oracle. (2021b). <i>Java Platform, Standard Edition 17 API specification</i>. https://docs.oracle.com/en/java/javase/17/docs/api/</p>
+    <p>Oracle. (s.f.). <i>The Java tutorials: Creating a GUI with Swing</i>. https://docs.oracle.com/javase/tutorial/uiswing/</p>
+    <p>Reed, B. (2003). The height of a random binary search tree. <i>Journal of the ACM, 50</i>(3), 306–332. https://doi.org/10.1145/765568.765571</p>
+    <p>Sedgewick, R. y Wayne, K. (2011). <i>Algorithms</i> (4.ª ed.). Addison-Wesley.</p>
+    <p>Tarjan, R. (1972). Depth-first search and linear graph algorithms. <i>SIAM Journal on Computing, 1</i>(2), 146–160. https://doi.org/10.1137/0201010</p>
+    <p>Valenzuela, P. S. (2026). <i>Estructuras de datos: material de clase</i> [Diapositivas y guías de práctica]. Carrera de Ingeniería de Sistemas, Universidad Católica Boliviana.</p>
+    <p>Weiss, M. A. (2012). <i>Data structures and algorithm analysis in Java</i> (3.ª ed.). Pearson.</p>
+  </div>
+</section>
+
+<!-- ============================================================ ANEXOS -->
+<section class="capitulo" id="anexos">
+  <h2>Anexos</h2>
+  <h3>Anexo A. Repositorio, compilación y ejecución</h3>
+  <p id="repositorio"><b>Repositorio:</b> <a href="https://github.com/malcobao/laberinto-inteligente" style="color:#1d4ed8; text-decoration:underline">https://github.com/malcobao/laberinto-inteligente</a>. Contiene el código fuente, el README, los diagramas, las capturas, este informe y el guion de exposición, con un historial de commits por módulo.</p>
+  <p class="tabla-titulo"><b>Tabla 20.</b> Estructura del repositorio</p>
+<pre>ProyectoFinal/
+├── src/laberinto/
+│   ├── app/            LaberintoApp, ManejadorErrores
+│   ├── controlador/    ControladorJuego
+│   ├── vista/          VentanaPrincipal, paneles, diálogos, Tema
+│   ├── modelo/         Laberinto, Partida, Puntaje, Jugador, Posicion, enumeraciones
+│   ├── algoritmos/     GeneradorLaberinto, ResolverDFS, ResolverDFSRecursivo,
+│   │                   ResolverBFS, Ordenamiento
+│   ├── servicio/       GestorPuntajes
+│   ├── persistencia/   ArchivoPuntajes
+│   └── estructuras/    Pila, Cola, ListaDoble, ArbolBST, nodos y excepción
+├── test/laberinto/pruebas/   PruebasLaberinto, ExperimentoAlgoritmos
+├── docs/           informe.pdf, guion-exposicion.md, experimentos.md,
+│                   ejemplo-puntajes.csv, capturas/, diagramas/, fuente-informe/
+├── dist/LaberintoInteligente.jar
+├── README.md
+└── compilar.bat · ejecutar.bat · pruebas.bat · experimentos.bat · empaquetar.bat</pre>
+  <p><b>Requisito:</b> Java 17 o superior (JDK para compilar; JRE para ejecutar el <code>.jar</code>). No necesita librerías externas.</p>
+<pre><span class="cm">REM Windows, desde la carpeta del proyecto</span>
+ejecutar.bat                                   <span class="cm">REM compila y abre el juego</span>
+pruebas.bat                                    <span class="cm">REM 131 pruebas automáticas</span>
+java -jar dist\LaberintoInteligente.jar        <span class="cm">REM ejecutable ya compilado</span>
+
+<span class="cm"># Cualquier sistema operativo</span>
+javac -encoding UTF-8 --release 17 -d bin $(find src -name "*.java")
+java -cp bin laberinto.app.LaberintoApp</pre>
+
+  <h3>Anexo B. Formato del archivo de puntajes</h3>
+  <p>El ranking se guarda en <code>datos/puntajes.csv</code>, en UTF-8, con una partida por línea y 8 campos separados por punto y coma. La primera línea es el encabezado:</p>
+<pre>jugador;dificultad;puntos;segundos;movimientos;caminoOptimo;pistas;fecha
+Marcelo;MEDIO;1968;16;80;80;0;2026-12-02 19:32</pre>
+  <p>Cada partida nueva se agrega al final del archivo (O(1)), sin reescribir las anteriores. Al iniciar el juego se lee línea por línea con <code>BufferedReader</code>; una línea con un número de campos distinto de 8 o con números inválidos se ignora y se cuenta, para avisar al usuario sin perder las líneas correctas.</p>
+</section>
+
+</body>
+</html>

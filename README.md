@@ -285,7 +285,8 @@ ProyectoFinal/
 │   ├── experimentos.md       resultados de experimentos.bat
 │   ├── ejemplo-puntajes.csv  ranking de ejemplo para la demostración
 │   ├── capturas/             capturas del juego funcionando
-│   └── diagramas/            UML, arquitectura, flujo y secuencia (PNG y SVG)
+│   ├── diagramas/            UML, arquitectura, flujo y secuencia (PNG y SVG)
+│   └── fuente-informe/       HTML del informe y script para regenerar el PDF
 ├── dist/LaberintoInteligente.jar
 └── compilar.bat · ejecutar.bat · pruebas.bat · experimentos.bat · empaquetar.bat
 ```
@@ -296,6 +297,7 @@ ProyectoFinal/
 
 - [Informe final (PDF)](docs/informe.pdf): estructuras usadas y por qué, algoritmos, análisis de complejidad, UML, capturas, resultados y conclusiones.
 - [Guion de la exposición](docs/guion-exposicion.md).
+- [Fuente del informe](docs/fuente-informe/LEEME.md): el HTML del informe y `generar-pdf.ps1`, que vuelve a generar el PDF con Microsoft Edge.
 
 ---
 
