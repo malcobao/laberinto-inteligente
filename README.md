@@ -299,5 +299,5 @@ ProyectoFinal/
 
 ---
 
-**Autor:** Cristian Marcelo Alcoba Ortega · Ingeniería de Sistemas · Paralelo 2
+**Autor:** Cristian Marcelo Alcoba Ortega · Ingeniería de Sistemas · Paralelo 2 · Universidad Católica Boliviana
 **Asignatura:** [SIS-211] Estructuras de Datos · **Docente:** Valenzuela Pamela Shirley · 2026
