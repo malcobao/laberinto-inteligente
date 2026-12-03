@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Diagrama de flujo — una partida del Laberinto Inteligente</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">Desde que se abre el juego hasta que el puntaje entra al ranking</text>
+<rect x="40" y="636" width="356" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text xml:space="preserve" x="58" y="662" font-size="13" fill="#0F172A" font-weight="bold">Cómo leer el diagrama</text>
+<text xml:space="preserve" x="96" y="695" font-size="12.5" fill="#0F172A">vuelve a «Esperar una acción»</text>
+<text xml:space="preserve" x="96" y="729" font-size="12.5" fill="#0F172A">vuelve a «Nueva partida»</text>
+<text xml:space="preserve" x="58" y="770" font-size="12" fill="#64748B">Rombo = decisión · paralelogramo = entrada</text>
+<text xml:space="preserve" x="58" y="790" font-size="12" fill="#64748B">Color = paquete que hace el trabajo</text>
+<rect x="85" y="92" width="290" height="44" rx="22" fill="#0F172A"/>
+<text xml:space="preserve" x="230" y="117.7" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Inicio · LaberintoApp.main()</text>
+<rect x="83" y="169" width="300" height="62" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="80" y="166" width="300" height="62" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+<text xml:space="preserve" x="230" y="192.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Cargar datos/puntajes.csv</text>
+<text xml:space="preserve" x="230" y="209.2" font-size="13" fill="#0F172A" text-anchor="middle">en ListaDoble, ArbolBST y HashMap</text>
+<rect x="83" y="261" width="300" height="78" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="80" y="258" width="300" height="78" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+<text xml:space="preserve" x="230" y="283.7" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Nueva partida (N)</text>
+<text xml:space="preserve" x="230" y="300.7" font-size="13" fill="#0F172A" text-anchor="middle">GeneradorLaberinto: backtracking</text>
+<text xml:space="preserve" x="230" y="317.7" font-size="13" fill="#0F172A" text-anchor="middle">recursivo → matriz int[][]</text>
+<polygon points="98,368 380,368 362,422 80,422" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text xml:space="preserve" x="230" y="398.7" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Esperar una acción del jugador</text>
+<polygon points="230,472 340,530 230,588 120,530" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+<text xml:space="preserve" x="230" y="533.7" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">¿Qué acción?</text>
+<circle cx="46" cy="297" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="46" y="301.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="46" cy="395" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="46" y="399.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">A</text>
+<rect x="473" y="403" width="360" height="60" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="470" y="400" width="360" height="60" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text xml:space="preserve" x="650" y="425.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Mover (flechas / WASD)</text>
+<text xml:space="preserve" x="650" y="442.2" font-size="13" fill="#0F172A" text-anchor="middle">¿pared? no → Pila.apilar y agregarFinal</text>
+<rect x="473" y="495" width="360" height="60" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="470" y="492" width="360" height="60" rx="9" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+<text xml:space="preserve" x="650" y="517.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Deshacer (Z) / Retroceder (B)</text>
+<text xml:space="preserve" x="650" y="534.2" font-size="13" fill="#0F172A" text-anchor="middle">Pila.desapilar (hasta una bifurcación)</text>
+<rect x="473" y="587" width="360" height="60" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="470" y="584" width="360" height="60" rx="9" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+<text xml:space="preserve" x="650" y="609.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Pista (H): BFS desde el jugador</text>
+<text xml:space="preserve" x="650" y="626.2" font-size="13" fill="#0F172A" text-anchor="middle">muestra 5 casillas · −100 puntos</text>
+<rect x="473" y="679" width="360" height="60" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="470" y="676" width="360" height="60" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+<text xml:space="preserve" x="650" y="701.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Resolver: DFS, DFS recursivo o BFS</text>
+<text xml:space="preserve" x="650" y="718.2" font-size="13" fill="#0F172A" text-anchor="middle">anima la búsqueda · partida asistida</text>
+<circle cx="884" cy="522" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="884" y="526.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="884" cy="614" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="884" y="618.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="884" cy="706" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="884" y="710.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">A</text>
+<polygon points="1060,98 1175,150 1060,202 945,150" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+<text xml:space="preserve" x="1060" y="145.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">¿Llegó a la</text>
+<text xml:space="preserve" x="1060" y="162.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">salida (S)?</text>
+<circle cx="1244" cy="150" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="1244" y="154.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">A</text>
+<rect x="918" y="235" width="290" height="62" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="915" y="232" width="290" height="62" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+<text xml:space="preserve" x="1060" y="258.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Camino óptimo con BFS (E → S)</text>
+<text xml:space="preserve" x="1060" y="275.2" font-size="13" fill="#0F172A" text-anchor="middle">puntos = base·efic. − 2·seg − 100·pistas</text>
+<polygon points="1060,318 1175,366 1060,414 945,366" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+<text xml:space="preserve" x="1060" y="361.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">¿Partida</text>
+<text xml:space="preserve" x="1060" y="378.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">asistida?</text>
+<rect x="918" y="449" width="290" height="78" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="915" y="446" width="290" height="78" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+<text xml:space="preserve" x="1060" y="471.7" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Registrar el puntaje</text>
+<text xml:space="preserve" x="1060" y="488.7" font-size="13" fill="#0F172A" text-anchor="middle">ListaDoble.agregarFinal · BST.insertar</text>
+<text xml:space="preserve" x="1060" y="505.7" font-size="13" fill="#0F172A" text-anchor="middle">HashMap.put · archivo.agregar (CSV)</text>
+<rect x="918" y="559" width="290" height="62" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="915" y="556" width="290" height="62" rx="9" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.6"/>
+<text xml:space="preserve" x="1060" y="582.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">Mostrar resultado y posición</text>
+<text xml:space="preserve" x="1060" y="599.2" font-size="13" fill="#0F172A" text-anchor="middle">Top 5: inorden inverso del BST</text>
+<polygon points="1060,642 1175,690 1060,738 945,690" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+<text xml:space="preserve" x="1060" y="685.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">¿Otra</text>
+<text xml:space="preserve" x="1060" y="702.2" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">partida?</text>
+<circle cx="1244" cy="690" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="1244" y="694.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">B</text>
+<rect x="980" y="780" width="160" height="44" rx="22" fill="#0F172A"/>
+<text xml:space="preserve" x="1060" y="805.7" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Fin</text>
+<circle cx="72" cy="690" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="72" y="694.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">A</text>
+<circle cx="72" cy="724" r="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+<text xml:space="preserve" x="72" y="728.5" font-size="13" fill="#0F172A" text-anchor="middle" font-weight="bold">B</text>
+<path d="M230,136 L230,166" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M230,228 L230,258" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M230,336 L230,368" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M230,422 L230,472" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M60,297 L80,297" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M60,395 L89,395" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M340,530 L420,530" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M420,430 L420,706" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M420,430 L470,430" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M420,522 L470,522" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M420,614 L470,614" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M420,706 L470,706" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M830,522 L870,522" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M830,614 L870,614" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M830,706 L870,706" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M830,430 L876,430 L876,150 L945,150" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1175,150 L1228,150" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1060,202 L1060,232" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1060,294 L1060,318" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1060,414 L1060,446" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1060,524 L1060,556" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1175,366 L1236,366 L1236,587 L1205,587" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1060,618 L1060,642" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1175,690 L1228,690" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1060,738 L1060,780" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<text xml:space="preserve" x="446" y="423" font-size="11" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">flechas</text>
+<text xml:space="preserve" x="446" y="515" font-size="11" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Z / B</text>
+<text xml:space="preserve" x="446" y="607" font-size="11" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">H</text>
+<text xml:space="preserve" x="446" y="699" font-size="11" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">botones</text>
+<text xml:space="preserve" x="1185" y="142" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no</text>
+<text xml:space="preserve" x="1068" y="220" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sí</text>
+<text xml:space="preserve" x="1068" y="432" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no</text>
+<text xml:space="preserve" x="1185" y="358" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sí</text>
+<text xml:space="preserve" x="1244" y="396" font-size="11" fill="#475569" transform="rotate(90 1244 396)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no entra al ranking</text>
+<text xml:space="preserve" x="1185" y="682" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sí</text>
+<text xml:space="preserve" x="1068" y="756" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no</text>
+</svg>

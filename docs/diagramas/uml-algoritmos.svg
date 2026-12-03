@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="950" viewBox="0 0 1280 950" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Diagrama de clases — paquete laberinto.algoritmos (patrón Strategy)</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">Los tres solucionadores son intercambiables: el controlador solo conoce la clase abstracta AlgoritmoBusqueda</text>
+<path d="M20,104 L20,85 Q20,80 25,80 L199,80 Q204,80 204,85 L204,104" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<rect x="20" y="104" width="1240" height="806" rx="5" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.3"/>
+<text xml:space="preserve" x="35" y="97" font-size="13" fill="#9A3412" font-weight="bold">laberinto.algoritmos</text>
+<text xml:space="preserve" x="24" y="934" font-size="12" fill="#64748B">+ público    − privado    # protegido    ~ de paquete    subrayado = static    cursiva = abstracto    ◆→ composición    - - -&gt; dependencia    ─▷ herencia    - -▷ implementa</text>
+<rect x="43" y="121" width="340" height="178" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="118" width="340" height="178" rx="7" fill="#FFFFFF"/>
+<path d="M40,168 L40,125 Q40,118 47,118 L373,118 Q380,118 380,125 L380,168 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="210" y="142" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">GeneradorLaberinto</text>
+<text xml:space="preserve" x="210" y="158" font-size="11" fill="#64748B" text-anchor="middle">backtracking recursivo + Fisher-Yates</text>
+<line x1="40" y1="168" x2="380" y2="168" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="185" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- aleatorio: Random</text>
+<text xml:space="preserve" x="50" y="201" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- laberinto: Laberinto</text>
+<line x1="40" y1="208" x2="380" y2="208" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="225" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ GeneradorLaberinto(semilla: long)</text>
+<text xml:space="preserve" x="50" y="241" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ generar(d: Dificultad): Laberinto</text>
+<text xml:space="preserve" x="50" y="257" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- excavar(fila: int, columna: int): void</text>
+<text xml:space="preserve" x="50" y="273" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- abrirParedesExtra(cantidad: int): void</text>
+<text xml:space="preserve" x="50" y="289" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- mezclar(original: Direccion[]): Direccion[]</text>
+<rect x="40" y="118" width="340" height="178" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="463" y="121" width="370" height="146" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="460" y="118" width="370" height="146" rx="7" fill="#FFFFFF"/>
+<path d="M460,182 L460,125 Q460,118 467,118 L823,118 Q830,118 830,125 L830,182 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="645" y="138" font-size="11" fill="#64748B" text-anchor="middle">«abstract»</text>
+<text xml:space="preserve" x="645" y="156" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold" font-style="italic">AlgoritmoBusqueda</text>
+<text xml:space="preserve" x="645" y="172" font-size="11" fill="#64748B" text-anchor="middle">Strategy: algoritmo intercambiable</text>
+<line x1="460" y1="182" x2="830" y2="182" stroke="#EA580C" stroke-width="1.2"/>
+<line x1="460" y1="192" x2="830" y2="192" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="470" y="209" font-size="12" fill="#0F172A" font-style="italic" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getNombre(): String</text>
+<text xml:space="preserve" x="470" y="225" font-size="12" fill="#0F172A" font-style="italic" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getEstructura(): String</text>
+<text xml:space="preserve" x="470" y="241" font-size="12" fill="#0F172A" font-style="italic" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ resolver(lab, origen, destino): ResultadoBusqueda</text>
+<text xml:space="preserve" x="470" y="257" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace"># validar(lab, origen, destino): void</text>
+<rect x="460" y="118" width="370" height="146" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="913" y="121" width="330" height="226" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="910" y="118" width="330" height="226" rx="7" fill="#FFFFFF"/>
+<path d="M910,168 L910,125 Q910,118 917,118 L1233,118 Q1240,118 1240,125 L1240,168 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="1075" y="142" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ResultadoBusqueda</text>
+<text xml:space="preserve" x="1075" y="158" font-size="11" fill="#64748B" text-anchor="middle">lo que devuelve cualquier algoritmo</text>
+<line x1="910" y1="168" x2="1240" y2="168" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="920" y="185" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- algoritmo: String</text>
+<text xml:space="preserve" x="920" y="201" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- estructura: String</text>
+<text xml:space="preserve" x="920" y="217" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- ordenVisita: ListaDoble&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="920" y="233" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- camino: ListaDoble&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="920" y="249" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- tiempoNanos: long</text>
+<text xml:space="preserve" x="920" y="265" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- maximoEnEstructura: int</text>
+<line x1="910" y1="272" x2="1240" y2="272" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="920" y="289" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getCeldasVisitadas(): int</text>
+<text xml:space="preserve" x="920" y="305" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getPasos(): int</text>
+<text xml:space="preserve" x="920" y="321" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getTiempoMilisegundos(): double</text>
+<text xml:space="preserve" x="920" y="337" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ encontroCamino(): boolean</text>
+<rect x="910" y="118" width="330" height="226" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="43" y="343" width="200" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="340" width="200" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="40" y="340" width="200" height="50" rx="7" fill="#DBEAFE"/>
+<text xml:space="preserve" x="140" y="364" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Laberinto</text>
+<text xml:space="preserve" x="140" y="380" font-size="11" fill="#64748B" text-anchor="middle">laberinto.modelo</text>
+<rect x="40" y="340" width="200" height="50" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="43" y="453" width="300" height="116" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="450" width="300" height="116" rx="7" fill="#FFFFFF"/>
+<path d="M40,500 L40,457 Q40,450 47,450 L333,450 Q340,450 340,457 L340,500 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="190" y="474" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ResolverDFS</text>
+<text xml:space="preserve" x="190" y="490" font-size="11" fill="#64748B" text-anchor="middle">iterativo · la Pila guarda la ruta actual</text>
+<line x1="40" y1="500" x2="340" y2="500" stroke="#EA580C" stroke-width="1.2"/>
+<line x1="40" y1="510" x2="340" y2="510" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="527" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getNombre(): String</text>
+<text xml:space="preserve" x="50" y="543" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getEstructura(): String</text>
+<text xml:space="preserve" x="50" y="559" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ resolver(lab, origen, destino)</text>
+<rect x="40" y="450" width="300" height="116" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="483" y="453" width="330" height="162" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="480" y="450" width="330" height="162" rx="7" fill="#FFFFFF"/>
+<path d="M480,500 L480,457 Q480,450 487,450 L803,450 Q810,450 810,457 L810,500 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="645" y="474" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ResolverDFSRecursivo</text>
+<text xml:space="preserve" x="645" y="490" font-size="11" fill="#64748B" text-anchor="middle">la pila de llamadas hace de Pila</text>
+<line x1="480" y1="500" x2="810" y2="500" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="490" y="517" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- visitado: boolean[][]</text>
+<text xml:space="preserve" x="490" y="533" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- ordenVisita: ListaDoble&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="490" y="549" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- camino: ListaDoble&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="490" y="565" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- profundidadMaxima: int</text>
+<line x1="480" y1="572" x2="810" y2="572" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="490" y="589" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ resolver(lab, origen, destino)</text>
+<text xml:space="preserve" x="490" y="605" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- buscar(actual: Posicion, prof: int): boolean</text>
+<rect x="480" y="450" width="330" height="162" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="943" y="453" width="300" height="116" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="940" y="450" width="300" height="116" rx="7" fill="#FFFFFF"/>
+<path d="M940,500 L940,457 Q940,450 947,450 L1233,450 Q1240,450 1240,457 L1240,500 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="1090" y="474" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ResolverBFS</text>
+<text xml:space="preserve" x="1090" y="490" font-size="11" fill="#64748B" text-anchor="middle">la Cola recorre por capas de distancia</text>
+<line x1="940" y1="500" x2="1240" y2="500" stroke="#EA580C" stroke-width="1.2"/>
+<line x1="940" y1="510" x2="1240" y2="510" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="950" y="527" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getNombre(): String</text>
+<text xml:space="preserve" x="950" y="543" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getEstructura(): String</text>
+<text xml:space="preserve" x="950" y="559" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ resolver(lab, origen, destino)</text>
+<rect x="940" y="450" width="300" height="116" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="93" y="663" width="200" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="90" y="660" width="200" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="90" y="660" width="200" height="50" rx="7" fill="#DCFCE7"/>
+<text xml:space="preserve" x="190" y="684" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Pila&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="190" y="700" font-size="11" fill="#64748B" text-anchor="middle">laberinto.estructuras</text>
+<rect x="90" y="660" width="200" height="50" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<path d="M460,660 L816,660 L830,674 L830,727 L460,727 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<path d="M816,660 L816,674 L830,674" fill="none" stroke="#D97706" stroke-width="1.3"/>
+<text xml:space="preserve" x="472" y="681" font-size="12" fill="#78350F">La recursión usa la pila de llamadas de Java.</text>
+<text xml:space="preserve" x="472" y="698" font-size="12" fill="#78350F">Si se desborda (StackOverflowError) se informa</text>
+<text xml:space="preserve" x="472" y="715" font-size="12" fill="#78350F">con IllegalStateException en vez de cerrar el juego.</text>
+<rect x="993" y="663" width="200" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="990" y="660" width="200" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="990" y="660" width="200" height="50" rx="7" fill="#DCFCE7"/>
+<text xml:space="preserve" x="1090" y="684" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Cola&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="1090" y="700" font-size="11" fill="#64748B" text-anchor="middle">laberinto.estructuras</text>
+<rect x="990" y="660" width="200" height="50" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="43" y="753" width="400" height="148" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="750" width="400" height="148" rx="7" fill="#FFFFFF"/>
+<path d="M40,800 L40,757 Q40,750 47,750 L433,750 Q440,750 440,757 L440,800 Z" fill="#FFEDD5"/>
+<text xml:space="preserve" x="240" y="774" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Ordenamiento</text>
+<text xml:space="preserve" x="240" y="790" font-size="11" fill="#64748B" text-anchor="middle">MergeSort O(n log n), estable · Burbuja O(n²) para comparar</text>
+<line x1="40" y1="800" x2="440" y2="800" stroke="#EA580C" stroke-width="1.2"/>
+<line x1="40" y1="810" x2="440" y2="810" stroke="#EA580C" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="827" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ mergeSort(a: Puntaje[], c: CriterioOrden): void</text>
+<text xml:space="preserve" x="50" y="843" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">- mergeSort(a, aux, izq, der, c): void</text>
+<text xml:space="preserve" x="50" y="859" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">- mezclar(a, aux, izq, medio, der, c): void</text>
+<text xml:space="preserve" x="50" y="875" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ burbuja(a: Puntaje[], c: CriterioOrden): void</text>
+<text xml:space="preserve" x="50" y="891" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ estaOrdenado(a: Puntaje[], c: CriterioOrden): boolean</text>
+<rect x="40" y="750" width="400" height="148" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="563" y="773" width="210" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="560" y="770" width="210" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="560" y="770" width="210" height="50" rx="7" fill="#DBEAFE"/>
+<text xml:space="preserve" x="665" y="794" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Puntaje</text>
+<text xml:space="preserve" x="665" y="810" font-size="11" fill="#64748B" text-anchor="middle">laberinto.modelo</text>
+<rect x="560" y="770" width="210" height="50" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="833" y="773" width="230" height="64" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="830" y="770" width="230" height="64" rx="7" fill="#FFFFFF"/>
+<rect x="830" y="770" width="230" height="64" rx="7" fill="#DBEAFE"/>
+<text xml:space="preserve" x="945" y="790" font-size="11" fill="#64748B" text-anchor="middle">«enumeration»</text>
+<text xml:space="preserve" x="945" y="808" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">CriterioOrden</text>
+<text xml:space="preserve" x="945" y="824" font-size="11" fill="#64748B" text-anchor="middle">laberinto.modelo</text>
+<rect x="830" y="770" width="230" height="64" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M830,190 L910,190" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M140,296 L140,340" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M300,450 L300,410 L645,410" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M645,450 L645,410" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1090,450 L1090,410 L645,410" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M645,410 L645,264" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#triangulo)"/>
+<path d="M190,566 L190,660" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M645,612 L645,660" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M1090,566 L1090,660" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M440,795 L560,795" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M440,880 L945,880 L945,834" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<text xml:space="preserve" x="870" y="182" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«devuelve»</text>
+<text xml:space="preserve" x="146" y="326" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«crea»</text>
+<text xml:space="preserve" x="196" y="638" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«usa»</text>
+<text xml:space="preserve" x="1096" y="638" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«usa»</text>
+<text xml:space="preserve" x="500" y="787" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«ordena»</text>
+<text xml:space="preserve" x="752.5" y="872" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«compara con»</text>
+</svg>

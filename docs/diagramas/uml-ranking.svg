@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Diagrama de clases — ranking: laberinto.servicio y laberinto.persistencia</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">Cada puntaje ganado se guarda en tres estructuras; cada una responde una consulta distinta de forma eficiente</text>
+<path d="M390,108 L390,89 Q390,84 395,84 L554,84 Q559,84 559,89 L559,108" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="390" y="108" width="480" height="298" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<text xml:space="preserve" x="405" y="101" font-size="13" fill="#5B21B6" font-weight="bold">laberinto.servicio</text>
+<path d="M920,108 L920,89 Q920,84 925,84 L1115,84 Q1120,84 1120,89 L1120,108" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.3"/>
+<rect x="920" y="108" width="340" height="298" rx="5" fill="#FDF2F8" stroke="#DB2777" stroke-width="1.3"/>
+<text xml:space="preserve" x="935" y="101" font-size="13" fill="#9D174D" font-weight="bold">laberinto.persistencia</text>
+<text xml:space="preserve" x="24" y="804" font-size="12" fill="#64748B">+ público    − privado    # protegido    ~ de paquete    subrayado = static    cursiva = abstracto    ◆→ composición    - - -&gt; dependencia    ─▷ herencia    - -▷ implementa</text>
+<rect x="43" y="127" width="290" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="124" width="290" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="40" y="124" width="290" height="50" rx="7" fill="#FFEDD5"/>
+<text xml:space="preserve" x="185" y="148" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Ordenamiento</text>
+<text xml:space="preserve" x="185" y="164" font-size="11" fill="#64748B" text-anchor="middle">laberinto.algoritmos · MergeSort</text>
+<rect x="40" y="124" width="290" height="50" rx="7" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+<rect x="43" y="253" width="290" height="128" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="250" width="290" height="128" rx="7" fill="#FFFFFF"/>
+<path d="M40,314 L40,257 Q40,250 47,250 L323,250 Q330,250 330,257 L330,314 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="185" y="270" font-size="11" fill="#64748B" text-anchor="middle">«enumeration»</text>
+<text xml:space="preserve" x="185" y="288" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">CriterioOrden</text>
+<text xml:space="preserve" x="185" y="304" font-size="11" fill="#64748B" text-anchor="middle">laberinto.modelo</text>
+<line x1="40" y1="314" x2="330" y2="314" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="331" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">PUNTOS · TIEMPO · MOVIMIENTOS</text>
+<text xml:space="preserve" x="50" y="347" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">EFICIENCIA · NOMBRE · FECHA</text>
+<line x1="40" y1="354" x2="330" y2="354" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="371" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ comparar(a: Puntaje, b: Puntaje): int</text>
+<rect x="40" y="250" width="290" height="128" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="413" y="127" width="440" height="258" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="410" y="124" width="440" height="258" rx="7" fill="#FFFFFF"/>
+<path d="M410,174 L410,131 Q410,124 417,124 L843,124 Q850,124 850,131 L850,174 Z" fill="#EDE9FE"/>
+<text xml:space="preserve" x="630" y="148" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">GestorPuntajes</text>
+<text xml:space="preserve" x="630" y="164" font-size="11" fill="#64748B" text-anchor="middle">un puntaje, tres estructuras</text>
+<line x1="410" y1="174" x2="850" y2="174" stroke="#7C3AED" stroke-width="1.2"/>
+<text xml:space="preserve" x="420" y="191" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- historial: ListaDoble&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="420" y="207" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- arbolRanking: ArbolBST&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="420" y="223" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- jugadores: HashMap&lt;String, Jugador&gt;</text>
+<text xml:space="preserve" x="420" y="239" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- archivo: ArchivoPuntajes</text>
+<line x1="410" y1="246" x2="850" y2="246" stroke="#7C3AED" stroke-width="1.2"/>
+<text xml:space="preserve" x="420" y="263" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ cargar(): int</text>
+<text xml:space="preserve" x="420" y="279" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ registrar(p: Puntaje): void</text>
+<text xml:space="preserve" x="420" y="295" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- agregarEnMemoria(p: Puntaje): void</text>
+<text xml:space="preserve" x="420" y="311" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ obtenerRanking(c: CriterioOrden, d: Dificultad): Puntaje[]</text>
+<text xml:space="preserve" x="420" y="327" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ obtenerMejores(n: int): ListaDoble&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="420" y="343" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ posicionEnRanking(p: Puntaje): int</text>
+<text xml:space="preserve" x="420" y="359" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ buscarJugador(nombre: String): Jugador</text>
+<text xml:space="preserve" x="420" y="375" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getAlturaArbol(): int</text>
+<rect x="410" y="124" width="440" height="258" rx="7" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="943" y="127" width="300" height="178" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="940" y="124" width="300" height="178" rx="7" fill="#FFFFFF"/>
+<path d="M940,174 L940,131 Q940,124 947,124 L1233,124 Q1240,124 1240,131 L1240,174 Z" fill="#FCE7F3"/>
+<text xml:space="preserve" x="1090" y="148" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ArchivoPuntajes</text>
+<text xml:space="preserve" x="1090" y="164" font-size="11" fill="#64748B" text-anchor="middle">CSV separado por punto y coma</text>
+<line x1="940" y1="174" x2="1240" y2="174" stroke="#DB2777" stroke-width="1.2"/>
+<text xml:space="preserve" x="950" y="191" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ SEPARADOR: String = ";"</text>
+<text xml:space="preserve" x="950" y="207" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- archivo: File</text>
+<text xml:space="preserve" x="950" y="223" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- lineasInvalidas: int</text>
+<line x1="940" y1="230" x2="1240" y2="230" stroke="#DB2777" stroke-width="1.2"/>
+<text xml:space="preserve" x="950" y="247" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ leer(): ListaDoble&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="950" y="263" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ agregar(p: Puntaje): void</text>
+<text xml:space="preserve" x="950" y="279" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ convertir(linea: String): Puntaje</text>
+<text xml:space="preserve" x="950" y="295" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ formatear(p: Puntaje): String</text>
+<rect x="940" y="124" width="300" height="178" rx="7" fill="none" stroke="#DB2777" stroke-width="1.6"/>
+<path d="M990,334 L1176,334 L1190,348 L1190,392 L990,392 Z" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.5"/>
+<path d="M1176,334 L1176,348 L1190,348" fill="none" stroke="#DB2777" stroke-width="1.5"/>
+<text xml:space="preserve" x="1002" y="356" font-size="13" fill="#0F172A" font-weight="bold">datos/puntajes.csv</text>
+<text xml:space="preserve" x="1002" y="373" font-size="11" fill="#64748B" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">jugador;dificultad;puntos;...</text>
+<rect x="153" y="459" width="270" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="150" y="456" width="270" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="150" y="456" width="270" height="50" rx="7" fill="#DCFCE7"/>
+<text xml:space="preserve" x="285" y="480" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ListaDoble&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="285" y="496" font-size="11" fill="#64748B" text-anchor="middle">historial cronológico · agregar O(1)</text>
+<rect x="150" y="456" width="270" height="50" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="508" y="459" width="270" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="505" y="456" width="270" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="505" y="456" width="270" height="50" rx="7" fill="#DCFCE7"/>
+<text xml:space="preserve" x="640" y="480" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ArbolBST&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="640" y="496" font-size="11" fill="#64748B" text-anchor="middle">Top 5 por inorden inverso · O(h)</text>
+<rect x="505" y="456" width="270" height="50" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="863" y="459" width="270" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="860" y="456" width="270" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="860" y="456" width="270" height="50" rx="7" fill="#F1F5F9"/>
+<text xml:space="preserve" x="995" y="480" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">HashMap&lt;String, Jugador&gt;</text>
+<text xml:space="preserve" x="995" y="496" font-size="11" fill="#64748B" text-anchor="middle">java.util · perfil por nombre, O(1) prom.</text>
+<rect x="860" y="456" width="270" height="50" rx="7" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+<rect x="863" y="575" width="270" height="210" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="860" y="572" width="270" height="210" rx="7" fill="#FFFFFF"/>
+<path d="M860,622 L860,579 Q860,572 867,572 L1123,572 Q1130,572 1130,579 L1130,622 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="995" y="596" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Jugador</text>
+<text xml:space="preserve" x="995" y="612" font-size="11" fill="#64748B" text-anchor="middle">perfil acumulado del jugador</text>
+<line x1="860" y1="622" x2="1130" y2="622" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="870" y="639" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- nombre: String</text>
+<text xml:space="preserve" x="870" y="655" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- partidas: int</text>
+<text xml:space="preserve" x="870" y="671" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- mejorPuntaje: int</text>
+<text xml:space="preserve" x="870" y="687" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- mejorTiempo: int</text>
+<text xml:space="preserve" x="870" y="703" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- puntosTotales: long</text>
+<line x1="860" y1="710" x2="1130" y2="710" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="870" y="727" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ validarNombre(n: String): String</text>
+<text xml:space="preserve" x="870" y="743" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ clave(n: String): String</text>
+<text xml:space="preserve" x="870" y="759" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ registrar(p: Puntaje): void</text>
+<text xml:space="preserve" x="870" y="775" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getPromedio(): int</text>
+<rect x="860" y="572" width="270" height="210" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M40,572 L626,572 L640,586 L640,714 L40,714 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<path d="M626,572 L626,586 L640,586" fill="none" stroke="#D97706" stroke-width="1.3"/>
+<text xml:space="preserve" x="52" y="593" font-size="12" fill="#78350F" font-weight="bold">registrar(p): una partida ganada actualiza las tres estructuras</text>
+<text xml:space="preserve" x="52" y="611" font-size="12" fill="#78350F" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">1. historial.agregarFinal(p) ............. O(1)</text>
+<text xml:space="preserve" x="52" y="629" font-size="12" fill="#78350F" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">2. arbolRanking.insertar(p) .............. O(log n) promedio, O(n) peor</text>
+<text xml:space="preserve" x="52" y="647" font-size="12" fill="#78350F" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">3. jugadores.containsKey / put / get ..... O(1) promedio</text>
+<text xml:space="preserve" x="52" y="665" font-size="12" fill="#78350F" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">4. archivo.agregar(p) .................... una línea nueva al final del CSV</text>
+<text xml:space="preserve" x="52" y="683" font-size="12" fill="#78350F" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">obtenerRanking: lista → arreglo y MergeSort ........ O(n log n)</text>
+<text xml:space="preserve" x="52" y="701" font-size="12" fill="#78350F" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">obtenerMejores(5): inorden inverso del BST ......... O(h + 5)</text>
+<path d="M185,174 L185,250" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M410,149 L330,149" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M850,180 L940,180" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1090,302 L1090,334" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M440,382 L440,422 L285,422 L285,456" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M640,382 L640,456" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M820,382 L820,422 L995,422 L995,456" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M995,506 L995,572" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<text xml:space="preserve" x="191" y="224" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«usa»</text>
+<text xml:space="preserve" x="370" y="141" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«usa»</text>
+<text xml:space="preserve" x="895" y="172" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">archivo</text>
+<text xml:space="preserve" x="1096" y="320" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«lee / agrega»</text>
+<text xml:space="preserve" x="291" y="446" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">historial</text>
+<text xml:space="preserve" x="646" y="446" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">arbolRanking</text>
+<text xml:space="preserve" x="1001" y="446" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">jugadores</text>
+<text xml:space="preserve" x="1001" y="546" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">valores</text>
+</svg>

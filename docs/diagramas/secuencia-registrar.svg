@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Diagrama de secuencia — el jugador llega a la salida y el puntaje entra al ranking</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">ControladorJuego.terminarPartida() y mostrarResultadoFinal(): qué estructura recibe cada mensaje</text>
+<line x1="110" y1="138" x2="110" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="260" y1="138" x2="260" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="410" y1="138" x2="410" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="560" y1="138" x2="560" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="710" y1="138" x2="710" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="860" y1="138" x2="860" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="1010" y1="138" x2="1010" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="1160" y1="138" x2="1160" y2="836" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="40" y="336" width="1210" height="476" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+<path d="M40,336 L128,336 L128,352 L118,362 L40,362 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+<text xml:space="preserve" x="50" y="354" font-size="13" fill="#0F172A" font-weight="bold">opt</text>
+<text xml:space="preserve" x="140" y="354" font-size="12.5" fill="#475569" font-weight="bold">[la partida NO fue asistida]</text>
+<rect x="42" y="86" width="136" height="52" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+<text xml:space="preserve" x="110" y="117" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">:ControladorJuego</text>
+<rect x="192" y="86" width="136" height="52" rx="7" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text xml:space="preserve" x="260" y="117" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">:ResolverBFS</text>
+<rect x="342" y="86" width="136" height="52" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text xml:space="preserve" x="410" y="117" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">:Partida</text>
+<rect x="492" y="86" width="136" height="52" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text xml:space="preserve" x="560" y="117" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">:GestorPuntajes</text>
+<rect x="642" y="86" width="136" height="52" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+<text xml:space="preserve" x="710" y="108" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">historial</text>
+<text xml:space="preserve" x="710" y="125" font-size="12" fill="#166534" text-anchor="middle">:ListaDoble</text>
+<rect x="792" y="86" width="136" height="52" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+<text xml:space="preserve" x="860" y="108" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">arbolRanking</text>
+<text xml:space="preserve" x="860" y="125" font-size="12" fill="#166534" text-anchor="middle">:ArbolBST</text>
+<rect x="942" y="86" width="136" height="52" rx="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+<text xml:space="preserve" x="1010" y="108" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">jugadores</text>
+<text xml:space="preserve" x="1010" y="125" font-size="12" fill="#334155" text-anchor="middle">:HashMap</text>
+<rect x="1092" y="86" width="136" height="52" rx="7" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6"/>
+<text xml:space="preserve" x="1160" y="117" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">:ArchivoPuntajes</text>
+<rect x="104" y="172" width="12" height="640" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="254" y="210" width="12" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="404" y="272" width="12" height="36" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="554" y="382" width="12" height="218" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="704" y="418" width="12" height="28" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="854" y="470" width="12" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1004" y="546" width="12" height="28" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="1154" y="590" width="12" height="22" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="554" y="632" width="12" height="58" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="854" y="652" width="12" height="28" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="554" y="732" width="12" height="58" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<rect x="854" y="752" width="12" height="28" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+<path d="M24,172 L104,172" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M116,210 L254,210" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M254,246 L116,246" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M116,272 L404,272" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M404,308 L116,308" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M116,382 L554,382" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M566,418 L704,418" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M566,470 L854,470" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M866,488 L900,488 L900,508 L866,508" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M566,546 L1004,546" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M566,590 L1154,590" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M116,632 L554,632" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M566,652 L854,652" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M554,690 L116,690" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M116,732 L554,732" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M566,752 L854,752" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M554,790 L116,790" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<text xml:space="preserve" x="26" y="165" font-size="12" fill="#0F172A" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">mover(): llegó a la S</text>
+<text xml:space="preserve" x="185" y="203" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">resolver(lab, E, S)</text>
+<text xml:space="preserve" x="185" y="239" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">n pasos (óptimo)</text>
+<text xml:space="preserve" x="260" y="265" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">crearPuntaje(n, fecha)</text>
+<text xml:space="preserve" x="260" y="301" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Puntaje p</text>
+<text xml:space="preserve" x="335" y="375" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">registrar(p)</text>
+<text xml:space="preserve" x="635" y="411" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">agregarFinal(p) · O(1)</text>
+<text xml:space="preserve" x="710" y="463" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">insertar(p) · O(log n) promedio</text>
+<text xml:space="preserve" x="906" y="502" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">insertar(nodo, p) recursivo</text>
+<text xml:space="preserve" x="785" y="539" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">containsKey / put / get(clave)</text>
+<text xml:space="preserve" x="860" y="583" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">agregar(p): línea CSV</text>
+<text xml:space="preserve" x="335" y="625" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">posicionEnRanking(p)</text>
+<text xml:space="preserve" x="710" y="645" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">contarMayores(p) · poda</text>
+<text xml:space="preserve" x="335" y="683" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">posición en el ranking</text>
+<text xml:space="preserve" x="335" y="725" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">obtenerMejores(5)</text>
+<text xml:space="preserve" x="710" y="745" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">obtenerMayores(5) · inorden inverso</text>
+<text xml:space="preserve" x="335" y="783" font-size="12" fill="#0F172A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Top 5 (ListaDoble)</text>
+</svg>

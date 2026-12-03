@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Diagrama de clases — paquete laberinto.modelo</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">La partida guarda su historia en una Pila (deshacer) y en una Lista doble (repetición); el laberinto es una matriz int[][]</text>
+<path d="M20,104 L20,85 Q20,80 25,80 L169,80 Q174,80 174,85 L174,104" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+<rect x="20" y="104" width="1240" height="728" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text xml:space="preserve" x="35" y="97" font-size="13" fill="#1E40AF" font-weight="bold">laberinto.modelo</text>
+<text xml:space="preserve" x="24" y="862" font-size="12" fill="#64748B">+ público    − privado    # protegido    ~ de paquete    subrayado = static    cursiva = abstracto    ◆→ composición    - - -&gt; dependencia    ─▷ herencia    - -▷ implementa</text>
+<rect x="43" y="121" width="330" height="274" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="118" width="330" height="274" rx="7" fill="#FFFFFF"/>
+<path d="M40,168 L40,125 Q40,118 47,118 L363,118 Q370,118 370,125 L370,168 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="205" y="142" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Laberinto</text>
+<text xml:space="preserve" x="205" y="158" font-size="11" fill="#64748B" text-anchor="middle">matriz int[][]: 0 = camino, 1 = pared</text>
+<line x1="40" y1="168" x2="370" y2="168" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="185" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ CAMINO: int = 0</text>
+<text xml:space="preserve" x="50" y="201" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ PARED: int = 1</text>
+<text xml:space="preserve" x="50" y="217" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- mapa: int[][]</text>
+<text xml:space="preserve" x="50" y="233" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- inicio: Posicion</text>
+<text xml:space="preserve" x="50" y="249" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- salida: Posicion</text>
+<line x1="40" y1="256" x2="370" y2="256" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="273" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ Laberinto(filas: int, columnas: int)</text>
+<text xml:space="preserve" x="50" y="289" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ desdeTexto(lineas: String...): Laberinto</text>
+<text xml:space="preserve" x="50" y="305" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ esCamino(p: Posicion): boolean</text>
+<text xml:space="preserve" x="50" y="321" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ abrir(fila: int, columna: int): void</text>
+<text xml:space="preserve" x="50" y="337" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ contarCaminos(): int</text>
+<text xml:space="preserve" x="50" y="353" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ contarVecinosLibres(p: Posicion): int</text>
+<text xml:space="preserve" x="50" y="369" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getInicio(): Posicion</text>
+<text xml:space="preserve" x="50" y="385" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getSalida(): Posicion</text>
+<rect x="40" y="118" width="330" height="274" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="453" y="121" width="380" height="338" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="450" y="118" width="380" height="338" rx="7" fill="#FFFFFF"/>
+<path d="M450,168 L450,125 Q450,118 457,118 L823,118 Q830,118 830,125 L830,168 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="640" y="142" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Partida</text>
+<text xml:space="preserve" x="640" y="158" font-size="11" fill="#64748B" text-anchor="middle">estado de la partida en juego</text>
+<line x1="450" y1="168" x2="830" y2="168" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="460" y="185" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- laberinto: Laberinto</text>
+<text xml:space="preserve" x="460" y="201" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- dificultad: Dificultad</text>
+<text xml:space="preserve" x="460" y="217" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- posicionJugador: Posicion</text>
+<text xml:space="preserve" x="460" y="233" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- pilaDeshacer: Pila&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="460" y="249" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- recorrido: ListaDoble&lt;Posicion&gt;</text>
+<text xml:space="preserve" x="460" y="265" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- pisadas: int[][]</text>
+<text xml:space="preserve" x="460" y="281" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- movimientos: int</text>
+<text xml:space="preserve" x="460" y="297" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- pistasUsadas: int</text>
+<text xml:space="preserve" x="460" y="313" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- asistida: boolean</text>
+<line x1="450" y1="320" x2="830" y2="320" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="460" y="337" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ mover(d: Direccion): boolean</text>
+<text xml:space="preserve" x="460" y="353" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ deshacer(): boolean</text>
+<text xml:space="preserve" x="460" y="369" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ deshacerHastaBifurcacion(): int</text>
+<text xml:space="preserve" x="460" y="385" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ usarPista(): boolean</text>
+<text xml:space="preserve" x="460" y="401" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ sumarSegundo(): void</text>
+<text xml:space="preserve" x="460" y="417" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ marcarAsistida(): void</text>
+<text xml:space="preserve" x="460" y="433" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ calcularPuntos(caminoOptimo: int): int</text>
+<text xml:space="preserve" x="460" y="449" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ crearPuntaje(optimo: int, fecha: String): Puntaje</text>
+<rect x="450" y="118" width="380" height="338" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="933" y="153" width="220" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="930" y="150" width="220" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="930" y="150" width="220" height="50" rx="7" fill="#DCFCE7"/>
+<text xml:space="preserve" x="1040" y="174" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Pila&lt;T&gt;</text>
+<text xml:space="preserve" x="1040" y="190" font-size="11" fill="#64748B" text-anchor="middle">laberinto.estructuras</text>
+<rect x="930" y="150" width="220" height="50" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="933" y="263" width="220" height="50" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="930" y="260" width="220" height="50" rx="7" fill="#FFFFFF"/>
+<rect x="930" y="260" width="220" height="50" rx="7" fill="#DCFCE7"/>
+<text xml:space="preserve" x="1040" y="284" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ListaDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="1040" y="300" font-size="11" fill="#64748B" text-anchor="middle">laberinto.estructuras</text>
+<rect x="930" y="260" width="220" height="50" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="43" y="459" width="330" height="146" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="456" width="330" height="146" rx="7" fill="#FFFFFF"/>
+<path d="M40,506 L40,463 Q40,456 47,456 L363,456 Q370,456 370,463 L370,506 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="205" y="480" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Posicion</text>
+<text xml:space="preserve" x="205" y="496" font-size="11" fill="#64748B" text-anchor="middle">inmutable · se compara con equals y hashCode</text>
+<line x1="40" y1="506" x2="370" y2="506" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="523" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- fila: int {readOnly}</text>
+<text xml:space="preserve" x="50" y="539" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- columna: int {readOnly}</text>
+<line x1="40" y1="546" x2="370" y2="546" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="563" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ mover(d: Direccion): Posicion</text>
+<text xml:space="preserve" x="50" y="579" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ equals(otro: Object): boolean</text>
+<text xml:space="preserve" x="50" y="595" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ hashCode(): int</text>
+<rect x="40" y="456" width="330" height="146" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="43" y="665" width="330" height="144" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="662" width="330" height="144" rx="7" fill="#FFFFFF"/>
+<path d="M40,726 L40,669 Q40,662 47,662 L363,662 Q370,662 370,669 L370,726 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="205" y="682" font-size="11" fill="#64748B" text-anchor="middle">«enumeration»</text>
+<text xml:space="preserve" x="205" y="700" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Direccion</text>
+<text xml:space="preserve" x="205" y="716" font-size="11" fill="#64748B" text-anchor="middle">(deltaFila, deltaColumna)</text>
+<line x1="40" y1="726" x2="370" y2="726" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="743" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">ARRIBA (-1, 0)     DERECHA (0, 1)</text>
+<text xml:space="preserve" x="50" y="759" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">ABAJO (1, 0)       IZQUIERDA (0, -1)</text>
+<line x1="40" y1="766" x2="370" y2="766" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="783" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getDeltaFila(): int</text>
+<text xml:space="preserve" x="50" y="799" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getDeltaColumna(): int</text>
+<rect x="40" y="662" width="330" height="144" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="493" y="533" width="300" height="242" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="490" y="530" width="300" height="242" rx="7" fill="#FFFFFF"/>
+<path d="M490,580 L490,537 Q490,530 497,530 L783,530 Q790,530 790,537 L790,580 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="640" y="554" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Puntaje</text>
+<text xml:space="preserve" x="640" y="570" font-size="11" fill="#64748B" text-anchor="middle">resultado inmutable de una partida ganada</text>
+<line x1="490" y1="580" x2="790" y2="580" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="500" y="597" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- jugador: String</text>
+<text xml:space="preserve" x="500" y="613" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- dificultad: Dificultad</text>
+<text xml:space="preserve" x="500" y="629" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- puntos: int</text>
+<text xml:space="preserve" x="500" y="645" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- segundos: int</text>
+<text xml:space="preserve" x="500" y="661" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- movimientos: int</text>
+<text xml:space="preserve" x="500" y="677" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- caminoOptimo: int</text>
+<text xml:space="preserve" x="500" y="693" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- pistas: int</text>
+<text xml:space="preserve" x="500" y="709" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- fecha: String</text>
+<line x1="490" y1="716" x2="790" y2="716" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="500" y="733" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getEficiencia(): int</text>
+<text xml:space="preserve" x="500" y="749" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ compareTo(otro: Puntaje): int</text>
+<text xml:space="preserve" x="500" y="765" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">+ formatearTiempo(seg: int): String</text>
+<rect x="490" y="530" width="300" height="242" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<rect x="933" y="533" width="240" height="88" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="930" y="530" width="240" height="88" rx="7" fill="#FFFFFF"/>
+<path d="M930,594 L930,537 Q930,530 937,530 L1163,530 Q1170,530 1170,537 L1170,594 Z" fill="#F1F5F9"/>
+<text xml:space="preserve" x="1050" y="550" font-size="11" fill="#64748B" text-anchor="middle">«interface»</text>
+<text xml:space="preserve" x="1050" y="568" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Comparable&lt;Puntaje&gt;</text>
+<text xml:space="preserve" x="1050" y="584" font-size="11" fill="#64748B" text-anchor="middle">java.lang</text>
+<line x1="930" y1="594" x2="1170" y2="594" stroke="#94A3B8" stroke-width="1.2"/>
+<text xml:space="preserve" x="940" y="611" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ compareTo(o: Puntaje): int</text>
+<rect x="930" y="530" width="240" height="88" rx="7" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+<rect x="933" y="663" width="310" height="160" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="930" y="660" width="310" height="160" rx="7" fill="#FFFFFF"/>
+<path d="M930,724 L930,667 Q930,660 937,660 L1233,660 Q1240,660 1240,667 L1240,724 Z" fill="#DBEAFE"/>
+<text xml:space="preserve" x="1085" y="680" font-size="11" fill="#64748B" text-anchor="middle">«enumeration»</text>
+<text xml:space="preserve" x="1085" y="698" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Dificultad</text>
+<text xml:space="preserve" x="1085" y="714" font-size="11" fill="#64748B" text-anchor="middle">tamaño del laberinto y puntaje base</text>
+<line x1="930" y1="724" x2="1240" y2="724" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="940" y="741" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">FACIL   (8 × 12 celdas, base 1000)</text>
+<text xml:space="preserve" x="940" y="757" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">MEDIO   (12 × 18 celdas, base 2000)</text>
+<text xml:space="preserve" x="940" y="773" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">DIFICIL (17 × 26 celdas, base 3000)</text>
+<line x1="930" y1="780" x2="1240" y2="780" stroke="#2563EB" stroke-width="1.2"/>
+<text xml:space="preserve" x="940" y="797" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getPuntajeBase(): int</text>
+<text xml:space="preserve" x="940" y="813" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getPorcentajeAperturas(): double</text>
+<rect x="930" y="660" width="310" height="160" rx="7" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M830,175 L930,175" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M830,285 L930,285" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M450,200 L370,200" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M205,392 L205,456" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M450,430 L410,430 L410,520 L370,520" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M205,602 L205,662" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M640,456 L640,530" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M790,570 L930,570" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#triangulo)"/>
+<path d="M790,712 L930,712" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M830,420 L1215,420 L1215,660" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<text xml:space="preserve" x="880" y="167" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">pilaDeshacer</text>
+<text xml:space="preserve" x="880" y="277" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">recorrido</text>
+<text xml:space="preserve" x="410" y="192" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">laberinto</text>
+<text xml:space="preserve" x="211" y="434" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">inicio, salida</text>
+<text xml:space="preserve" x="416" y="492" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">posicionJugador</text>
+<text xml:space="preserve" x="211" y="640" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«usa»</text>
+<text xml:space="preserve" x="646" y="500" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«crea»</text>
+<text xml:space="preserve" x="860" y="704" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">dificultad</text>
+<text xml:space="preserve" x="1020" y="412" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">dificultad</text>
+</svg>

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="880" viewBox="0 0 1300 880" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Diagrama de clases — paquete laberinto.estructuras</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">Estructuras genéricas propias (sin java.util): cada una administra sus propios nodos enlazados</text>
+<path d="M20,104 L20,85 Q20,80 25,80 L207,80 Q212,80 212,85 L212,104" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+<rect x="20" y="104" width="1260" height="728" rx="5" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.3"/>
+<text xml:space="preserve" x="35" y="97" font-size="13" fill="#166534" font-weight="bold">laberinto.estructuras</text>
+<text xml:space="preserve" x="24" y="862" font-size="12" fill="#64748B">+ público    − privado    # protegido    ~ de paquete    subrayado = static    cursiva = abstracto    ◆→ composición    - - -&gt; dependencia    ─▷ herencia    - -▷ implementa</text>
+<rect x="383" y="121" width="320" height="98" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="380" y="118" width="320" height="98" rx="7" fill="#FFFFFF"/>
+<path d="M380,168 L380,125 Q380,118 387,118 L693,118 Q700,118 700,125 L700,168 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="540" y="142" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">EstructuraVaciaException</text>
+<text xml:space="preserve" x="540" y="158" font-size="11" fill="#64748B" text-anchor="middle">extends RuntimeException</text>
+<line x1="380" y1="168" x2="700" y2="168" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="390" y="185" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" text-decoration="underline">- serialVersionUID: long</text>
+<line x1="380" y1="192" x2="700" y2="192" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="390" y="209" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ EstructuraVaciaException(mensaje: String)</text>
+<rect x="380" y="118" width="320" height="98" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="43" y="271" width="225" height="194" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="268" width="225" height="194" rx="7" fill="#FFFFFF"/>
+<path d="M40,318 L40,275 Q40,268 47,268 L258,268 Q265,268 265,275 L265,318 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="152.5" y="292" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Pila&lt;T&gt;</text>
+<text xml:space="preserve" x="152.5" y="308" font-size="11" fill="#64748B" text-anchor="middle">LIFO · todas O(1)</text>
+<line x1="40" y1="318" x2="265" y2="318" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="335" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- cima: Nodo&lt;T&gt;</text>
+<text xml:space="preserve" x="50" y="351" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- tamano: int</text>
+<line x1="40" y1="358" x2="265" y2="358" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="50" y="375" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ apilar(dato: T): void</text>
+<text xml:space="preserve" x="50" y="391" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ desapilar(): T</text>
+<text xml:space="preserve" x="50" y="407" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ verCima(): T</text>
+<text xml:space="preserve" x="50" y="423" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ estaVacia(): boolean</text>
+<text xml:space="preserve" x="50" y="439" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ tamano(): int</text>
+<text xml:space="preserve" x="50" y="455" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ vaciar(): void</text>
+<rect x="40" y="268" width="225" height="194" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="293" y="271" width="225" height="210" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="290" y="268" width="225" height="210" rx="7" fill="#FFFFFF"/>
+<path d="M290,318 L290,275 Q290,268 297,268 L508,268 Q515,268 515,275 L515,318 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="402.5" y="292" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Cola&lt;T&gt;</text>
+<text xml:space="preserve" x="402.5" y="308" font-size="11" fill="#64748B" text-anchor="middle">FIFO · todas O(1)</text>
+<line x1="290" y1="318" x2="515" y2="318" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="300" y="335" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- frente: Nodo&lt;T&gt;</text>
+<text xml:space="preserve" x="300" y="351" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- fin: Nodo&lt;T&gt;</text>
+<text xml:space="preserve" x="300" y="367" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- tamano: int</text>
+<line x1="290" y1="374" x2="515" y2="374" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="300" y="391" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ encolar(dato: T): void</text>
+<text xml:space="preserve" x="300" y="407" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ desencolar(): T</text>
+<text xml:space="preserve" x="300" y="423" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ verFrente(): T</text>
+<text xml:space="preserve" x="300" y="439" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ estaVacia(): boolean</text>
+<text xml:space="preserve" x="300" y="455" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ tamano(): int</text>
+<text xml:space="preserve" x="300" y="471" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ vaciar(): void</text>
+<rect x="290" y="268" width="225" height="210" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="548" y="271" width="280" height="274" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="545" y="268" width="280" height="274" rx="7" fill="#FFFFFF"/>
+<path d="M545,318 L545,275 Q545,268 552,268 L818,268 Q825,268 825,275 L825,318 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="685" y="292" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ListaDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="685" y="308" font-size="11" fill="#64748B" text-anchor="middle">extremos O(1) · obtener(i) O(n)</text>
+<line x1="545" y1="318" x2="825" y2="318" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="555" y="335" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- inicio: NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="555" y="351" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- fin: NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="555" y="367" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- cantidad: int</text>
+<line x1="545" y1="374" x2="825" y2="374" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="555" y="391" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ agregarInicio(dato: T): void</text>
+<text xml:space="preserve" x="555" y="407" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ agregarFinal(dato: T): void</text>
+<text xml:space="preserve" x="555" y="423" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ eliminarInicio(): T</text>
+<text xml:space="preserve" x="555" y="439" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ eliminarFinal(): T</text>
+<text xml:space="preserve" x="555" y="455" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ obtener(indice: int): T</text>
+<text xml:space="preserve" x="555" y="471" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getInicio(): NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="555" y="487" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getFin(): NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="555" y="503" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ mostrarInicioFin(): String</text>
+<text xml:space="preserve" x="555" y="519" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ mostrarFinInicio(): String</text>
+<text xml:space="preserve" x="555" y="535" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ tamano(): int</text>
+<rect x="545" y="268" width="280" height="274" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="888" y="271" width="340" height="242" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="885" y="268" width="340" height="242" rx="7" fill="#FFFFFF"/>
+<path d="M885,318 L885,275 Q885,268 892,268 L1218,268 Q1225,268 1225,275 L1225,318 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="1055" y="292" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">ArbolBST&lt;T extends Comparable&lt;T&gt;&gt;</text>
+<text xml:space="preserve" x="1055" y="308" font-size="11" fill="#64748B" text-anchor="middle">recursivo · O(h): O(log n) promedio, O(n) peor caso</text>
+<line x1="885" y1="318" x2="1225" y2="318" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="895" y="335" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- raiz: NodoArbol&lt;T&gt;</text>
+<text xml:space="preserve" x="895" y="351" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- tamano: int</text>
+<line x1="885" y1="358" x2="1225" y2="358" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="895" y="375" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ insertar(dato: T): void</text>
+<text xml:space="preserve" x="895" y="391" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ contiene(dato: T): boolean</text>
+<text xml:space="preserve" x="895" y="407" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ altura(): int</text>
+<text xml:space="preserve" x="895" y="423" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ recorridoInorden(destino: ListaDoble&lt;T&gt;)</text>
+<text xml:space="preserve" x="895" y="439" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ obtenerMayores(n: int): ListaDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="895" y="455" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ contarMayores(dato: T): int</text>
+<text xml:space="preserve" x="895" y="471" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ maximo(): T</text>
+<text xml:space="preserve" x="895" y="487" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ minimo(): T</text>
+<text xml:space="preserve" x="895" y="503" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ tamano(): int</text>
+<rect x="885" y="268" width="340" height="242" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="150" y="613" width="260" height="146" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="147" y="610" width="260" height="146" rx="7" fill="#FFFFFF"/>
+<path d="M147,660 L147,617 Q147,610 154,610 L400,610 Q407,610 407,617 L407,660 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="277" y="634" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">Nodo&lt;T&gt;</text>
+<text xml:space="preserve" x="277" y="650" font-size="11" fill="#64748B" text-anchor="middle">visibilidad de paquete</text>
+<line x1="147" y1="660" x2="407" y2="660" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="157" y="677" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- dato: T</text>
+<text xml:space="preserve" x="157" y="693" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- siguiente: Nodo&lt;T&gt;</text>
+<line x1="147" y1="700" x2="407" y2="700" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="157" y="717" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">~ Nodo(dato: T, siguiente: Nodo&lt;T&gt;)</text>
+<text xml:space="preserve" x="157" y="733" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">~ getDato(): T</text>
+<text xml:space="preserve" x="157" y="749" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">~ getSiguiente(): Nodo&lt;T&gt;</text>
+<rect x="147" y="610" width="260" height="146" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="558" y="613" width="260" height="162" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="555" y="610" width="260" height="162" rx="7" fill="#FFFFFF"/>
+<path d="M555,660 L555,617 Q555,610 562,610 L808,610 Q815,610 815,617 L815,660 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="685" y="634" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="685" y="650" font-size="11" fill="#64748B" text-anchor="middle">enlace hacia atrás y hacia adelante</text>
+<line x1="555" y1="660" x2="815" y2="660" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="565" y="677" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- dato: T</text>
+<text xml:space="preserve" x="565" y="693" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- anterior: NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="565" y="709" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- siguiente: NodoDoble&lt;T&gt;</text>
+<line x1="555" y1="716" x2="815" y2="716" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="565" y="733" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getDato(): T</text>
+<text xml:space="preserve" x="565" y="749" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getAnterior(): NodoDoble&lt;T&gt;</text>
+<text xml:space="preserve" x="565" y="765" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">+ getSiguiente(): NodoDoble&lt;T&gt;</text>
+<rect x="555" y="610" width="260" height="162" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<rect x="923" y="613" width="270" height="146" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="920" y="610" width="270" height="146" rx="7" fill="#FFFFFF"/>
+<path d="M920,660 L920,617 Q920,610 927,610 L1183,610 Q1190,610 1190,617 L1190,660 Z" fill="#DCFCE7"/>
+<text xml:space="preserve" x="1055" y="634" font-size="14" fill="#0F172A" text-anchor="middle" font-weight="bold">NodoArbol&lt;T&gt;</text>
+<text xml:space="preserve" x="1055" y="650" font-size="11" fill="#64748B" text-anchor="middle">visibilidad de paquete</text>
+<line x1="920" y1="660" x2="1190" y2="660" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="930" y="677" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- dato: T</text>
+<text xml:space="preserve" x="930" y="693" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- izquierdo: NodoArbol&lt;T&gt;</text>
+<text xml:space="preserve" x="930" y="709" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">- derecho: NodoArbol&lt;T&gt;</text>
+<line x1="920" y1="716" x2="1190" y2="716" stroke="#16A34A" stroke-width="1.2"/>
+<text xml:space="preserve" x="930" y="733" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">~ getIzquierdo(): NodoArbol&lt;T&gt;</text>
+<text xml:space="preserve" x="930" y="749" font-size="12" fill="#0F172A" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">~ getDerecho(): NodoArbol&lt;T&gt;</text>
+<rect x="920" y="610" width="270" height="146" rx="7" fill="none" stroke="#16A34A" stroke-width="1.6"/>
+<path d="M152.5,268 L152.5,167 L380,167" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M420,268 L420,216" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M650,268 L650,216" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M1055,268 L1055,167 L700,167" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M885,363 L825,363" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M200,462 L200,610" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M360,478 L360,610" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M685,542 L685,610" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M1055,510 L1055,610" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#rombo)" marker-end="url(#flecha)"/>
+<path d="M237,756 L237,782 L317,782 L317,756" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M645,772 L645,798 L725,798 L725,772" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1015,756 L1015,782 L1095,782 L1095,756" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<text xml:space="preserve" x="158.5" y="256" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«lanza»</text>
+<text xml:space="preserve" x="426" y="254" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«lanza»</text>
+<text xml:space="preserve" x="656" y="254" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«lanza»</text>
+<text xml:space="preserve" x="1061" y="256" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«lanza»</text>
+<text xml:space="preserve" x="855" y="355" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«usa»</text>
+<text xml:space="preserve" x="206" y="598" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cima  0..1</text>
+<text xml:space="preserve" x="366" y="598" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">frente, fin  0..1</text>
+<text xml:space="preserve" x="691" y="598" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">inicio, fin  0..1</text>
+<text xml:space="preserve" x="1061" y="598" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">raiz  0..1</text>
+<text xml:space="preserve" x="277" y="800" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">siguiente  0..1</text>
+<text xml:space="preserve" x="685" y="816" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">anterior, siguiente  0..1</text>
+<text xml:space="preserve" x="1055" y="800" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">izquierdo, derecho  0..1 c/u</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="triangulo" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L19,10 L1,18.5 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/></marker>
+<marker id="flecha" viewBox="0 0 20 20" refX="18.5" refY="10" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,3 L18,10 L2,17" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="flechaLlena" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#334155"/></marker>
+<marker id="rombo" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#334155" stroke="#334155" stroke-width="1"/></marker>
+<marker id="romboVacio" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text xml:space="preserve" x="24" y="38" font-size="21" fill="#0F172A" font-weight="bold">Arquitectura del sistema — MVC por capas</text>
+<text xml:space="preserve" x="24" y="62" font-size="13.5" fill="#64748B">Cada flecha es una dependencia: las capas de arriba usan a las de abajo, nunca al revés</text>
+<rect x="30" y="482" width="1140" height="206" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text xml:space="preserve" x="46" y="504" font-size="13" fill="#475569" font-weight="bold">MODELO</text>
+<text xml:space="preserve" x="112" y="504" font-size="12" fill="#64748B">datos y reglas del juego: no conoce a la vista ni al controlador</text>
+<rect x="43" y="95" width="290" height="92" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="92" width="290" height="92" rx="9" fill="#FFFFFF"/>
+<path d="M40,128 L40,101 Q40,92 49,92 L321,92 Q330,92 330,101 L330,128 Z" fill="#F1F5F9"/>
+<rect x="40" y="92" width="290" height="92" rx="9" fill="none" stroke="#94A3B8" stroke-width="1.7"/>
+<text xml:space="preserve" x="54" y="115" font-size="14.5" fill="#334155" font-weight="bold">Jugador</text>
+<text xml:space="preserve" x="316" y="115" font-size="12" fill="#94A3B8" text-anchor="end" font-weight="bold">USUARIO</text>
+<text xml:space="preserve" x="56" y="148" font-size="13" fill="#0F172A">teclado: flechas, WASD, Z, B, H, N, F1</text>
+<text xml:space="preserve" x="56" y="167" font-size="13" fill="#0F172A">mouse: botones y combos</text>
+<rect x="458" y="95" width="290" height="92" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="455" y="92" width="290" height="92" rx="9" fill="#FFFFFF"/>
+<path d="M455,128 L455,101 Q455,92 464,92 L736,92 Q745,92 745,101 L745,128 Z" fill="#E2E8F0"/>
+<rect x="455" y="92" width="290" height="92" rx="9" fill="none" stroke="#475569" stroke-width="1.7"/>
+<text xml:space="preserve" x="469" y="115" font-size="14.5" fill="#1E293B" font-weight="bold">laberinto.app</text>
+<text xml:space="preserve" x="731" y="115" font-size="12" fill="#475569" text-anchor="end" font-weight="bold">ARRANQUE</text>
+<text xml:space="preserve" x="471" y="148" font-size="13" fill="#0F172A">LaberintoApp.main() → run()</text>
+<text xml:space="preserve" x="471" y="167" font-size="13" fill="#0F172A">crea modelo, vista y controlador</text>
+<path d="M870,92 L1146,92 L1160,106 L1160,176 L870,176 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<path d="M1146,92 L1146,106 L1160,106" fill="none" stroke="#D97706" stroke-width="1.3"/>
+<text xml:space="preserve" x="882" y="113" font-size="12" fill="#78350F" font-weight="bold">Patrones de diseño</text>
+<text xml:space="preserve" x="882" y="130" font-size="12" fill="#78350F">MVC: separa datos, pantalla y control</text>
+<text xml:space="preserve" x="882" y="147" font-size="12" fill="#78350F">Strategy: DFS, DFS recursivo y BFS</text>
+<text xml:space="preserve" x="882" y="164" font-size="12" fill="#78350F">se usan como AlgoritmoBusqueda</text>
+<rect x="43" y="239" width="520" height="178" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="236" width="520" height="178" rx="9" fill="#FFFFFF"/>
+<path d="M40,272 L40,245 Q40,236 49,236 L551,236 Q560,236 560,245 L560,272 Z" fill="#E0F2FE"/>
+<rect x="40" y="236" width="520" height="178" rx="9" fill="none" stroke="#0284C7" stroke-width="1.7"/>
+<text xml:space="preserve" x="54" y="259" font-size="14.5" fill="#075985" font-weight="bold">laberinto.vista</text>
+<text xml:space="preserve" x="546" y="259" font-size="12" fill="#0284C7" text-anchor="end" font-weight="bold">VISTA (Swing)</text>
+<text xml:space="preserve" x="56" y="292" font-size="13" fill="#0F172A">VentanaPrincipal (JFrame) con encabezado y barra de estado</text>
+<text xml:space="preserve" x="56" y="311" font-size="13" fill="#0F172A">PanelLaberinto: dibuja la matriz, la exploración y el camino</text>
+<text xml:space="preserve" x="56" y="330" font-size="13" fill="#0F172A">PanelControl: nueva partida, ayudas y algoritmos</text>
+<text xml:space="preserve" x="56" y="349" font-size="13" fill="#0F172A">PanelInformacion: Top 5, estructuras en vivo, repetición</text>
+<text xml:space="preserve" x="56" y="368" font-size="13" fill="#0F172A">DialogoRanking · DialogoComparacion · Tema · BotonPlano</text>
+<text xml:space="preserve" x="56" y="387" font-size="13" fill="#0F172A">No contiene lógica del juego: solo muestra y avisa eventos</text>
+<rect x="643" y="239" width="520" height="178" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="640" y="236" width="520" height="178" rx="9" fill="#FFFFFF"/>
+<path d="M640,272 L640,245 Q640,236 649,236 L1151,236 Q1160,236 1160,245 L1160,272 Z" fill="#FEF3C7"/>
+<rect x="640" y="236" width="520" height="178" rx="9" fill="none" stroke="#D97706" stroke-width="1.7"/>
+<text xml:space="preserve" x="654" y="259" font-size="14.5" fill="#92400E" font-weight="bold">laberinto.controlador</text>
+<text xml:space="preserve" x="1146" y="259" font-size="12" fill="#D97706" text-anchor="end" font-weight="bold">CONTROLADOR</text>
+<text xml:space="preserve" x="656" y="292" font-size="13" fill="#0F172A">ControladorJuego</text>
+<text xml:space="preserve" x="656" y="311" font-size="13" fill="#0F172A">ActionListener (botones) y KeyEventDispatcher (teclas)</text>
+<text xml:space="preserve" x="656" y="330" font-size="13" fill="#0F172A">Timers: reloj de 1 s, animación y aviso de victoria</text>
+<text xml:space="preserve" x="656" y="349" font-size="13" fill="#0F172A">Fases: EXPLORANDO → TRAZANDO, REPITIENDO</text>
+<text xml:space="preserve" x="656" y="368" font-size="13" fill="#0F172A">Decide qué partidas entran al ranking</text>
+<text xml:space="preserve" x="656" y="387" font-size="13" fill="#0F172A">Traduce cada evento en llamadas al modelo</text>
+<rect x="49" y="519" width="266" height="158" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="46" y="516" width="266" height="158" rx="9" fill="#FFFFFF"/>
+<path d="M46,552 L46,525 Q46,516 55,516 L303,516 Q312,516 312,525 L312,552 Z" fill="#DBEAFE"/>
+<rect x="46" y="516" width="266" height="158" rx="9" fill="none" stroke="#2563EB" stroke-width="1.7"/>
+<text xml:space="preserve" x="60" y="539" font-size="14.5" fill="#1E40AF" font-weight="bold">laberinto.modelo</text>
+<text xml:space="preserve" x="62" y="572" font-size="12.5" fill="#0F172A">Laberinto: matriz int[][]</text>
+<text xml:space="preserve" x="62" y="591" font-size="12.5" fill="#0F172A">Partida: Pila + Lista doble</text>
+<text xml:space="preserve" x="62" y="610" font-size="12.5" fill="#0F172A">Puntaje · Jugador · Posicion</text>
+<text xml:space="preserve" x="62" y="629" font-size="12.5" fill="#0F172A">Dificultad · Direccion</text>
+<text xml:space="preserve" x="62" y="648" font-size="12.5" fill="#0F172A">CriterioOrden</text>
+<rect x="327" y="519" width="266" height="158" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="324" y="516" width="266" height="158" rx="9" fill="#FFFFFF"/>
+<path d="M324,552 L324,525 Q324,516 333,516 L581,516 Q590,516 590,525 L590,552 Z" fill="#FFEDD5"/>
+<rect x="324" y="516" width="266" height="158" rx="9" fill="none" stroke="#EA580C" stroke-width="1.7"/>
+<text xml:space="preserve" x="338" y="539" font-size="14.5" fill="#9A3412" font-weight="bold">laberinto.algoritmos</text>
+<text xml:space="preserve" x="340" y="572" font-size="12.5" fill="#0F172A">GeneradorLaberinto (recursivo)</text>
+<text xml:space="preserve" x="340" y="591" font-size="12.5" fill="#0F172A">ResolverDFS (Pila)</text>
+<text xml:space="preserve" x="340" y="610" font-size="12.5" fill="#0F172A">ResolverDFSRecursivo</text>
+<text xml:space="preserve" x="340" y="629" font-size="12.5" fill="#0F172A">ResolverBFS (Cola)</text>
+<text xml:space="preserve" x="340" y="648" font-size="12.5" fill="#0F172A">Ordenamiento: MergeSort</text>
+<rect x="605" y="519" width="266" height="158" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="602" y="516" width="266" height="158" rx="9" fill="#FFFFFF"/>
+<path d="M602,552 L602,525 Q602,516 611,516 L859,516 Q868,516 868,525 L868,552 Z" fill="#EDE9FE"/>
+<rect x="602" y="516" width="266" height="158" rx="9" fill="none" stroke="#7C3AED" stroke-width="1.7"/>
+<text xml:space="preserve" x="616" y="539" font-size="14.5" fill="#5B21B6" font-weight="bold">laberinto.servicio</text>
+<text xml:space="preserve" x="618" y="572" font-size="12.5" fill="#0F172A">GestorPuntajes</text>
+<text xml:space="preserve" x="618" y="591" font-size="12.5" fill="#0F172A">historial: ListaDoble</text>
+<text xml:space="preserve" x="618" y="610" font-size="12.5" fill="#0F172A">ranking: ArbolBST</text>
+<text xml:space="preserve" x="618" y="629" font-size="12.5" fill="#0F172A">jugadores: HashMap</text>
+<text xml:space="preserve" x="618" y="648" font-size="12.5" fill="#0F172A">consultas del ranking</text>
+<rect x="883" y="519" width="266" height="158" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="880" y="516" width="266" height="158" rx="9" fill="#FFFFFF"/>
+<path d="M880,552 L880,525 Q880,516 889,516 L1137,516 Q1146,516 1146,525 L1146,552 Z" fill="#FCE7F3"/>
+<rect x="880" y="516" width="266" height="158" rx="9" fill="none" stroke="#DB2777" stroke-width="1.7"/>
+<text xml:space="preserve" x="894" y="539" font-size="14.5" fill="#9D174D" font-weight="bold">laberinto.persistencia</text>
+<text xml:space="preserve" x="896" y="572" font-size="12.5" fill="#0F172A">ArchivoPuntajes</text>
+<text xml:space="preserve" x="896" y="591" font-size="12.5" fill="#0F172A">lee el CSV al iniciar</text>
+<text xml:space="preserve" x="896" y="610" font-size="12.5" fill="#0F172A">agrega una línea por</text>
+<text xml:space="preserve" x="896" y="629" font-size="12.5" fill="#0F172A">cada partida ganada</text>
+<text xml:space="preserve" x="896" y="648" font-size="12.5" fill="#0F172A">salta líneas dañadas</text>
+<rect x="43" y="737" width="820" height="70" rx="9" fill="#0F172A" opacity="0.07"/>
+<rect x="40" y="734" width="820" height="70" rx="9" fill="#FFFFFF"/>
+<path d="M40,766 L40,743 Q40,734 49,734 L851,734 Q860,734 860,743 L860,766 Z" fill="#DCFCE7"/>
+<rect x="40" y="734" width="820" height="70" rx="9" fill="none" stroke="#16A34A" stroke-width="1.7"/>
+<text xml:space="preserve" x="54" y="755" font-size="14.5" fill="#166534" font-weight="bold">laberinto.estructuras</text>
+<text xml:space="preserve" x="846" y="755" font-size="12" fill="#16A34A" text-anchor="end" font-weight="bold">ESTRUCTURAS PROPIAS</text>
+<text xml:space="preserve" x="56" y="786" font-size="12.5" fill="#0F172A">Pila&lt;T&gt; · Cola&lt;T&gt; · ListaDoble&lt;T&gt; · ArbolBST&lt;T&gt; · Nodo · NodoDoble · NodoArbol   +   java.util.HashMap · int[][]</text>
+<path d="M903,735 L903,795 A110,9 0 0 0 1123,795 L1123,735" fill="#FDF2F8" stroke="#DB2777" stroke-width="1.6"/>
+<ellipse cx="1013" cy="735" rx="110" ry="9" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6"/>
+<text xml:space="preserve" x="1013" y="764.7" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="bold">datos/puntajes.csv</text>
+<text xml:space="preserve" x="1013" y="781.7" font-size="12.5" fill="#0F172A" text-anchor="middle">jugador;dificultad;puntos;...</text>
+<path d="M185,184 L185,236" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M600,184 L600,208 L300,208 L300,236" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M600,208 L900,208 L900,236" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M560,300 L640,300" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M640,372 L560,372" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M900,414 L900,482" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M300,414 L300,482" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<path d="M450,688 L450,734" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<path d="M1013,674 L1013,726" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#flechaLlena)"/>
+<text xml:space="preserve" x="193" y="214" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">teclas y clics</text>
+<text xml:space="preserve" x="610" y="202" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«crea»</text>
+<text xml:space="preserve" x="600" y="292" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">eventos</text>
+<text xml:space="preserve" x="600" y="364" font-size="11.5" fill="#475569" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">actualiza</text>
+<text xml:space="preserve" x="908" y="460" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">usa y actualiza</text>
+<text xml:space="preserve" x="308" y="460" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lee para dibujar</text>
+<text xml:space="preserve" x="458" y="716" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">usa</text>
+<text xml:space="preserve" x="1021" y="712" font-size="11.5" fill="#475569" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">lee / escribe</text>
+</svg>
